@@ -1,48 +1,53 @@
 # im-dot
 
-[简体中文](README.zh-CN.md) · [Product page](https://im-dot.pages.dev/) · [Setup and troubleshooting](docs/deploy.en.md) · [Test results (中文)](docs/acceptance.md)
+[简体中文](README.zh-CN.md) · [Website](https://im-dot.pages.dev/) · [Setup guide](docs/deploy.en.md) · [Troubleshooting](docs/deploy.en.md#troubleshooting)
 
-**Message your existing ChatGPT Dot from a private WeChat chat.** Run im-dot on your computer or your own Cloudflare account. Only replies to your WeChat messages travel back to the original chat.
+**Talk to your existing ChatGPT Dot from WeChat.** Send a message to ClawBot and get a reply in the same private chat. Each installation serves one person. Your other Dot conversations stay out of WeChat.
 
-![A message goes from your WeChat ClawBot through your Cloudflare Worker to your Dot. The reply returns to the same chat.](./site/assets/flow.svg)
+![Example chat. Asked to give a sentence about cycling home at dusk a two-word title, Dot replies “Sunset Ride” in WeChat.](./site/assets/flow.svg)
 
-## Before you install
+## Before you start
 
-- A personal WeChat account with **ClawBot**. Pairing may replace another assistant connected to that account.
-- An existing Dot in a ChatGPT workspace that allows [custom MCP servers](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [event-triggered tasks](https://developers.openai.com/plugins/build/mcp-events).
-- For cloud deployment, a Cloudflare account with a `workers.dev` subdomain, Workers and SQLite Durable Objects. You'll need Git, Node.js and npm for setup. Tested on macOS with Node.js 22.21.1. Cloudflare and ChatGPT usage may incur charges.
+- Use your own WeChat account with **ClawBot**. **Pairing can replace a connected assistant.** Keep only one receiver per ClawBot.
+- For replies, you need an existing Dot and a ChatGPT workspace that allows [custom MCP servers](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [event-triggered tasks](https://developers.openai.com/plugins/build/mcp-events).
+- Install Git, Node.js 22 and npm. Choose **one** of the following paths in a fresh directory. ChatGPT and Cloudflare usage may incur charges.
 
-## Choose where to run it
+## Cloudflare · Get a reply on your phone
+
+[Run on your Cloudflare account](https://im-dot.pages.dev/#cloudflare) so the Worker can check WeChat while your computer sleeps. You need a `workers.dev` subdomain, Workers and SQLite Durable Objects.
 
 ```sh
 git clone https://github.com/farmcan/im-dot.git
 cd im-dot
 npm ci
+npm run setup
 ```
 
-| Mode | Run one command | What stays online |
-| --- | --- | --- |
-| [Cloudflare](docs/deploy.en.md) | `npm run setup` | The Worker polls WeChat while your computer sleeps |
-| [Local](docs/local.md) | `npm run local` | Keep the machine awake. A remote Dot needs a stable HTTPS proxy |
+1. If prompted, run `npx wrangler login`, then `npm run setup` again. Check the account and address. Type the **new** Worker name to deploy.
+2. Open your Worker URL, select **English** and sign in with `BRIDGE_TOKEN` from `.local/secrets.json`. Enter it only on your own dashboard and OAuth page. Never send it to Dot. Scan the QR code with WeChat and confirm on your phone.
+3. Add the dashboard’s MCP URL in [ChatGPT Plugins](https://chatgpt.com/plugins), select OAuth and authorize. Send the dashboard’s subscription instructions to your existing Dot. Wait for an **active subscription with an expiry time**.
 
-Local mode opens at [127.0.0.1:8787](http://127.0.0.1:8787/). Use the separate token in `.local/local/secrets.json`. On macOS run `npm run token:copy -- --local`. Only pair one receiver per ClawBot.
+**Check your phone.** Send `Reply only with lime-7421` to ClawBot once, using a fresh code. Look for exactly one reply in the same chat containing only your code. [Test follow-ups separately](docs/deploy.en.md#optional-checks).
 
-## Connect your phone on Cloudflare
+## Local · Test the inbox
 
-1. If prompted, run `npx wrangler login` and restart setup. Check the detected Cloudflare account and proposed address. Confirm a **new** Worker by typing its name. Open your Worker and select **English** on the sign-in page. Sign in with `BRIDGE_TOKEN` from `.local/secrets.json`. On macOS, `npm run token:copy` puts it on the clipboard.
-2. Scan the QR code in WeChat. Copy the MCP URL into [ChatGPT Plugins](https://chatgpt.com/plugins), choose OAuth and authorize on your own domain. Never paste your token into chat.
-3. Send the subscription instructions from the setup page to your existing Dot. Check that the subscription has an expiry time. Then send a fresh message to ClawBot.
+[Run on this computer](https://im-dot.pages.dev/#local) without a Cloudflare account. The default address accepts local connections only. **For replies from a remote Dot, use the [HTTPS startup command](docs/local.md#https) on the first run.** It requires your own stable proxy and an always-on computer.
 
-Try “Remember the code lime-742. Reply only OK.” After you see OK on your phone, ask “What was the code?” Use a new code each time. Check that each reply appears once in the same chat.
+```sh
+git clone https://github.com/farmcan/im-dot.git
+cd im-dot
+npm ci
+npm run local
+```
 
-[Step-by-step setup, privacy and removal](docs/deploy.en.md) · [中文部署指南](docs/deploy.md)
+Open [127.0.0.1:8787](http://127.0.0.1:8787/) and use the separate `BRIDGE_TOKEN` from `.local/local/secrets.json`. If ClawBot is free to pair, scan the QR code and send one harmless message. Check that **Pending** increases by one. No automatic reply is expected.
 
-## What has been tested
+## What has worked
 
-**Personal preview · 2026-12-30**. One user confirmed receiving a reply to a message that Dot retrieved from the queue after subscribing. For a later message, WeChat's API accepted the automatic reply within 28 seconds of queueing. Phone delivery of that second reply is unconfirmed. One observation cannot predict typical response time.
+[Personal preview · 2026-12-30](docs/acceptance.md) (Chinese). One reply reached the phone after Dot checked a message queued before subscription. For a later message, WeChat’s API accepted the automatic reply within 28 seconds of queueing. Phone delivery of that reply is unconfirmed. Follow-ups and automatic renewal across days remain unverified.
 
-Each incoming message allows one text reply or the return of one original attachment. PNG, JPEG and MP4 up to 3 MiB each have only been tested locally with simulated services. Automatic subscription renewal and reliable follow-up conversations still need testing. Generated files, desktop access, group chats, QQ and DingTalk are outside this preview.
+Each message allows one text reply or one original attachment. PNG, JPEG and MP4 up to 3 MiB each have only been tested with local simulations. The bridge cannot send generated files, control your desktop or handle group chats, QQ or DingTalk.
 
-[Report a setup blocker or first reply](https://github.com/farmcan/im-dot/issues/new?template=setup.yml). Please omit screenshots and private data.
+[Data and shutdown](docs/deploy.en.md#data-and-shutdown) · [Report a setup issue or first reply](https://github.com/farmcan/im-dot/issues/new?template=setup.yml) without screenshots or private data.
 
 [MIT](LICENSE) · Based on [weixin-agent-bridge](https://github.com/devinqiu888/weixin-agent-bridge/tree/3bc21a3c83eaed9cb3f655786eaae116afc73fcc) · [Credits](THIRD_PARTY_NOTICES.md). Independent project, unaffiliated with Tencent or OpenAI.

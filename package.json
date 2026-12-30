@@ -20,8 +20,10 @@
     "setup": "node scripts/setup.mjs",
     "local": "node scripts/local.mjs",
     "site:build": "node scripts/site.mjs",
-    "site:deploy": "npm run site:check && node scripts/publish-site.mjs",
-    "site:check": "npm run site:build && node scripts/check-site.mjs"
+    "site:deploy": "npm run site:check && node scripts/publish-site.mjs && node scripts/verify-site.mjs",
+    "site:check": "npm run site:build && node scripts/check-site.mjs",
+    "site:figures": "node scripts/figures.mjs",
+    "site:verify": "npm run site:check && node scripts/verify-site.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

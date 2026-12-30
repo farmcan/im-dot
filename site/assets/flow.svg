@@ -1,15 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="238" viewBox="0 0 1080 238" role="img" aria-labelledby="title desc">
-<title id="title">WeChat to Dot and back</title><desc id="desc">Your personal chat reaches your existing Dot through im-dot on your own Cloudflare Worker. The reply goes to that chat.</desc>
-<defs>
- <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#b7cdbb"/></pattern>
- <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#458163" stroke-width="1.5"/></marker>
-</defs>
-<rect width="1080" height="238" rx="24" fill="#f0f6ed"/><rect width="1080" height="238" rx="24" fill="url(#grid)" opacity=".56"/>
-<g stroke="#458163" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M227 72h236"/><path d="M615 72h236"/><path d="M851 99H615"/><path d="M463 99H227"/></g>
-<g transform="translate(150 84)"><path d="M-41-22q0-12 13-12h55q13 0 13 13v31q0 13-13 13h-35l-19 14V23q-14 0-14-13Z" fill="#a4eeab" stroke="#143e31" stroke-width="2.5"/><path d="M-21-13h39m-39 15h23" stroke="#153f31" stroke-width="5" stroke-linecap="round"/></g>
-<g transform="translate(540 84)"><rect x="-43" y="-38" width="86" height="72" rx="22" fill="#103a2e"/><path d="M-43 4v36l26-15" fill="#103a2e"/><circle cy="-2" r="14" fill="#a5efb1"/></g>
-<g transform="translate(930 84)"><circle r="38" fill="#fff" stroke="#143e31" stroke-width="2.5"/><path d="M0-26Q2-2 26 0Q2 2 0 26Q-2 2-26 0Q-2-2 0-26" fill="#143e31"/></g>
-<g font-family="Arial,sans-serif" text-anchor="middle" fill="#133e32">
-<g font-size="26" font-weight="bold"><text x="150" y="164">WeChat</text><text x="540" y="164">im-dot</text><text x="930" y="164">Your Dot</text></g>
-<g font-size="18" fill="#496455"><text x="150" y="192">Private ClawBot chat</text><text x="540" y="192">Your Cloudflare Worker</text><text x="930" y="192">ChatGPT · MCP events</text></g></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-label="Example · A WeChat message and the reply from Dot">
+<title>Example · A WeChat message and the reply from Dot</title>
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#599483"/></pattern></defs>
+<rect width="1000" height="360" rx="26" fill="#10392e"/>
+<rect width="1000" height="360" rx="26" fill="url(#dots)" opacity=".33"/>
+<g font-family="Arial,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="34" y="28" width="532" height="304" rx="20" fill="#f2f5ef"/>
+<path d="M34 89h532" stroke="#d4dfd7"/>
+<text x="300" y="68" font-size="23" font-weight="bold" fill="#15372e" text-anchor="middle">ClawBot</text>
+<rect x="86" y="112" width="452" height="100" rx="16" fill="#a3ed89"/>
+<text fill="#143b2c" font-size="22"><tspan x="106" y="152">Give this a two-word title:</tspan><tspan x="106" y="184">“Cycling home along the river at dusk.”</tspan></text>
+<rect x="61" y="239" width="50" height="50" rx="15" fill="#10392e"/><circle cx="86" cy="264" r="9" fill="#adeda0"/>
+<rect x="124" y="233" width="208" height="62" rx="16" fill="white" stroke="#dce6dd"/>
+<text x="145" y="273" fill="#15372e" font-size="24" font-weight="bold">Sunset Ride</text>
+<text x="614" y="76" font-weight="bold" font-size="19" fill="#b2ed9c" letter-spacing="2">im-dot   /   EXAMPLE</text>
+<path d="M633 129v142" stroke="#77ac8c" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="translate(633 131)"><circle r="18" fill="#c2f6ae"/><text text-anchor="middle" y="7" font-size="19" fill="#10392e" font-weight="bold">1</text><text x="36" y="8" font-size="24" fill="#fff">You message ClawBot</text></g>
+<g transform="translate(633 201)"><circle r="18" fill="#c2f6ae"/><text text-anchor="middle" y="7" font-size="19" fill="#10392e" font-weight="bold">2</text><text x="36" y="8" font-size="24" fill="#fff">Your Dot replies</text></g>
+<g transform="translate(633 271)"><circle r="18" fill="#c2f6ae"/><text text-anchor="middle" y="7" font-size="19" fill="#10392e" font-weight="bold">3</text><text x="36" y="8" font-size="24" fill="#fff">Check the same chat</text></g>
+</g></svg>

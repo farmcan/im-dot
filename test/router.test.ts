@@ -146,3 +146,83 @@ test('self-hosted HTTPS keeps local token guidance and offers remote Dot setup',
   assert.equal(calls(),0);
  }finally{await mf.dispose();}
 });
+
+test('the dashboard guides one private round trip without treating API acceptance as delivery', {timeout:10000},async()=>{
+ const {mf,calls}=await harness();
+ try{
+  for(const [address,en,local] of [
+   [ORIGIN+'/',false,false],[ORIGIN+'/?lang=en',true,false],
+   ['http://localhost:8787/',false,true],['http://127.0.0.1:8787/?lang=en',true,true],
+  ] as const){
+   const response=await mf.dispatchFetch(address);
+   const html=await response.text();
+   const [,nonce,script]=html.match(/<script nonce="([^"]+)">([\s\S]*?)<\/script>/)??[];
+   assert.ok(nonce&&script);
+   const policy=response.headers.get('content-security-policy')??'';
+   assert.ok(policy.includes("script-src 'nonce-"+nonce+"'"));
+   assert.ok(policy.includes("connect-src 'self'"));
+   assert.doesNotMatch(html,/localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon/);
+   assert.match(html,en?/cannot confirm delivery to your phone/:/无法证明手机已收到/);
+   if(local)assert.doesNotMatch(html,/id="(phoneTest|copyMessage|sample|optional|copyInstruction|copyEndpoint)"/);
+   else {
+    assert.match(html,en?/id="message">Reply only with <strong id="sample"/:/id="message">只回复 <strong id="sample"/);
+    assert.match(html,/<details id="optional"><summary>/);
+   }
+
+   // Exercise the real inline state transitions in CI without a browser dependency.
+   // Only expose elements present in this route, so loopback cannot use cloud controls.
+   const elements=Object.fromEntries(Array.from(html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g),([tag,id])=>[id,{
+    hidden:tag.includes(' hidden'),open:false,dataset:{} as Record<string,string>,textContent:'',
+    classList:{toggle(){},contains(){return false;}},setAttribute(){},removeAttribute(){},
+   }]));
+   const stageIds=Array.from(html.matchAll(/<details id="([^"]+)" class="stage">/g),m=>m[1]);
+   assert.deepEqual(stageIds,local?['pair','check']:['pair','plugin','subscribe','check']);
+   const display=new Script(script+'\n;display').runInNewContext({
+    crypto,location:new URL(address),window:{addEventListener(){}},setInterval(){},clearTimeout(){},
+    document:{
+      getElementById:(id:string)=>elements[id],
+      documentElement:{lang:en?'en':'zh-CN'},
+      querySelectorAll:(selector:string)=>selector==='.stage'?stageIds.map(id=>elements[id!]):[],
+    },
+   });
+   const state={connected:false,oauthConnected:false,activeSubscriptions:0,callbackConfigured:true,
+    messageCounts:{pending:0,sending:0,sent:8,uncertain:0}};
+   const step=(stage:string,target:string)=>{
+    display(state);
+    assert.equal(elements.jump.dataset.target,target);
+    assert.equal(elements[stage].open,true);
+    assert.equal(elements[target].hidden,false);
+   };
+   step('pair','connect');
+   state.connected=true;
+   if(local){step('check','refresh');continue;}
+   step('plugin','copyEndpoint');
+   assert.equal(elements.pair.open,false);
+   state.oauthConnected=true;
+   step('subscribe','copyInstruction');
+   assert.equal(elements.plugin.open,false);
+   assert.equal(elements.phoneTest.hidden,true);
+   state.activeSubscriptions=1;
+   step('check','copyMessage');
+   assert.equal(elements.subscribe.open,false);
+   assert.equal(elements.expected.textContent,elements.sample.textContent);
+   assert.match(elements.sample.textContent,en?/^lime-\d{4}$/:/^青柠-\d{4}$/);
+   assert.equal(elements.sent.textContent,'8');
+   assert.equal(elements.manual.textContent,en?'Manual check':'请自行核对');
+   elements.plugin.open=true;
+   state.messageCounts.sent++;
+   step('check','copyMessage');
+   assert.equal(elements.plugin.open,true,'idle refresh preserves user disclosure');
+   assert.equal(elements.manual.textContent,en?'Manual check':'请自行核对');
+   state.messageCounts.uncertain++;
+   step('check','warning');
+   assert.equal(elements.copyMessage.hidden,true);
+   assert.equal(elements.sendOnce.hidden,true);
+   state.messageCounts.uncertain=0;
+   state.activeSubscriptions=0;
+   step('subscribe','copyInstruction');
+   assert.equal(elements.phoneTest.hidden,true);
+  }
+  assert.equal(calls(),0);
+ }finally{await mf.dispose();}
+});
