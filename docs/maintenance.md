@@ -1,0 +1,11 @@
+# Maintaining the public preview
+
+The [English README](../README.md) and [Chinese README](../README.zh-CN.md) answer who it is for, how to install, and what has worked. Keep the first success a real reply in the original chat. Link to the two [deployment](deploy.en.md) [guides](deploy.md) for details. The [adoption review](launch-research.md) describes the projects we studied.
+
+1. Record evidence in [acceptance](acceptance.md) using [the original thresholds](goals.md). Separate local simulation, WeChat API acceptance and handset delivery. Promote a feature only after the matching test. Never include private messages, account IDs, real QR codes, credentials or a personal Worker URL.
+2. Edit both READMEs, the setup guides and the paired English/Chinese copy in [scripts/site.mjs](../scripts/site.mjs) together. Set release version, repository and canonical site in [package.json](../package.json). Artwork, styles and the copy button live in [site/assets](../site/assets). Both languages share one template. The project diagram is also rendered by GitHub.
+3. Run `npm ci`, `npm run check` and `npm run site:build`. Preview only `dist/` on loopback. Check 320 px and desktop, both languages, install tabs and copied commands. Compare claims with the log. Confirm that source and secrets are absent. CI has read-only repository access and never deploys.
+4. The maintainer publishes the static site with `npm run site:deploy`. It verifies the existing Pages project and uses a separate temporary directory. **Do not run Pages project creation from the Worker directory.** Wrangler can delegate creation to Workers and deploy the wrong configuration. Forks must set their own project and hostname. Private Worker updates use a separate `npm run ship` after verifying the deployment target.
+5. Read back [English](https://im-dot.pages.dev/) and [中文](https://im-dot.pages.dev/zh/). Follow the links back to GitHub. Verify that the public site has no admin API or MCP endpoint. Confirm the private service independently. For a site rollback rebuild a reviewed commit and republish its static output only.
+
+For the first 14 days, count voluntary independent setup reports, first confirmed phone replies and day-seven replies. Keep blockers in the denominator. Stars help track discovery. They cannot measure activation. No client analytics are bundled.

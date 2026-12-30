@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" fill="none">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#d4f8b9"/><stop offset="1" stop-color="#e3f4d3" stop-opacity="0"/></radialGradient>
+ <pattern id="p" patternUnits="userSpaceOnUse" width="18" height="18"><circle cx="2" cy="2" r=".95" fill="#a1bda2"/></pattern>
+ <clipPath id="shape"><circle cx="270" cy="248" r="205"/></clipPath>
+ <path id="spark" d="M0-16C1-3 4-1 15 0 4 1 1 4 0 16-1 4-4 1-15 0-4-1-1-4 0-16Z"/>
+</defs>
+<circle cx="270" cy="248" r="246" fill="url(#halo)"/><rect width="540" height="500" fill="url(#p)" clip-path="url(#shape)" opacity=".67"/>
+<g stroke="#82ac8a" stroke-width="1.25">
+ <circle cx="270" cy="248" r="205" stroke-dasharray="2 7"/>
+ <ellipse cx="270" cy="248" rx="277" ry="116" transform="rotate(-28 270 248)"/>
+ <ellipse cx="270" cy="248" rx="245" ry="157" transform="rotate(39 270 248)" opacity=".45"/>
+</g>
+<circle cx="72" cy="135" r="6" fill="#f6f8f1" stroke="#235840" stroke-width="2"/>
+<circle cx="446" cy="400" r="8" fill="#a1e59e" stroke="#235840" stroke-width="2"/>
+<g fill="#1b553c"><use href="#spark" x="378" y="60"/><use href="#spark" x="115" y="401"/></g>
+<use href="#spark" transform="translate(483 314) scale(1.3)" fill="#82c971"/>
+<g transform="translate(272 246) rotate(-12)" stroke="#173e30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="0" cy="39" rx="67" ry="13" fill="#c0ef99"/>
+ <path d="M36-10C80-26 74 22 40 22l2-10C66 11 67-9 39 1Z" fill="#f8fbef"/>
+ <path d="M-45-20q1 65 44 64 43 1 45-64Z" fill="#fdfcf3"/>
+ <ellipse cy="-20" rx="44.5" ry="10" fill="#fcfff6"/><ellipse cy="-18" rx="36" ry="6" fill="#173e30" stroke="none"/>
+ <path d="M-15-41q-11-7 0-16t0-16M4-38q-11-7 0-16t0-16M23-41q-11-7 0-16" stroke-width="2.8"/>
+ <use href="#spark" transform="translate(-2 15) scale(.72)" fill="#163e30"/>
+ <path d="M-58-64a19 19 0 1 0 23 26q-29 4-23-26Z" fill="#d5f880" stroke-width="2"/>
+</g>
+</svg>

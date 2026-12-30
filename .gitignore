@@ -1,0 +1,13 @@
+.local/
+.env
+.env.*
+.dev.vars*
+.wrangler/
+node_modules/
+dist/
+coverage/
+*.db
+*.sqlite*
+*.log
+.DS_Store
+private/
