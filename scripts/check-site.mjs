@@ -44,6 +44,9 @@ for(const [file,lang,other] of [['index.html','en','/zh/'],['zh/index.html','zh-
     const shell='git clone '+repository.url.slice(4)+'\ncd im-dot\nnpm ci\nnpm run '+key;
     assert.ok(html.includes('<code id="code-'+key+'">'+shell+'</code>')&&readme.includes('```sh\n'+shell+'\n```'),file+' commands drifted from the README');
   }
+  const localPanel=html.split('id="panel-local"')[1].split('</section>')[0];
+  assert.ok(localPanel.includes(lang==='en'?'No Dot or Cloudflare account':'无需 Dot 或 Cloudflare 账号'));
+  assert.ok(localPanel.includes(lang==='en'?'Pending increases by one':'「待回复」是否增加一条'));
   assert.equal(html.match(/data-example="/g)?.length,3);
   assert.equal(html.match(/id="example-\d"/g)?.length,3);
   assert.doesNotMatch(html,/<form\b|<script(?! defer src="\/assets\/ui\.js")/);

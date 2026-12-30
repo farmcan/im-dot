@@ -25,16 +25,16 @@ npm ci
 npm run ${mode}`;
  const external=(url,label)=>`<a class="text-link" href="${url}">${label} ${icon('arrow')}</a>`;
  const samples=examples(zh);
- const requirements=t('You need WeChat ClawBot and an existing Dot with custom MCP servers and events enabled. Pairing can replace your current bot.','需要微信 ClawBot，且已有的 Dot 能添加自定义 MCP 服务并订阅事件。重新扫码可能替换已绑定的助手。');
+ const requirements=t('Use your own WeChat ClawBot. Pairing can replace your current assistant. For automatic replies, Dot must support custom MCP servers and events.','需要本人的微信 ClawBot。重新扫码可能替换已绑定的助手。要自动回复，Dot 还需支持自定义 MCP 服务和事件。');
  const methods=[
    {id:'cloudflare',key:'setup',name:'Cloudflare',title:t('Keep the bridge online','合上电脑也能收信'),
     detail:t('Use your own Workers account with a workers.dev subdomain and SQLite Durable Objects. The wizard checks that the Worker name is available. Usage charges may apply.','使用自己的 Workers 账号，需开通 workers.dev 子域和 SQLite Durable Objects。向导会检查名称是否可用，运行可能产生费用。'),
     action:external(guide,t('Follow the Cloudflare guide','查看云端部署步骤')),
     after:t('Open the Worker URL printed in your terminal. Sign in with the cloud management token.','打开终端输出的 Worker 地址，用云端管理令牌登录。')},
    {id:'local',key:'local',name:t('Local','本机'),title:t('Try the inbox locally','先在本机试收消息'),
-    detail:t('Local mode listens only on this computer. To connect a remote Dot, choose the HTTPS setup before your first run. Keep the machine awake.','默认只允许这台电脑访问。想让远端 Dot 回复，请在首次启动前选择 HTTPS 方案，并保持电脑在线。'),
+    detail:t('No Dot or Cloudflare account is needed to test the inbox. For automatic replies, choose the HTTPS setup before your first run and keep the computer awake.','只测试收信，无需 Dot 或 Cloudflare 账号。想让远端 Dot 回复，请在首次启动前选择 HTTPS 方案，并保持电脑在线。'),
     action:external(doc('local')+'#https',t('Set up a fixed HTTPS address','配置固定 HTTPS 地址')),
-    after:t('Open 127.0.0.1:8787 on this computer. Use the local token. If your cloud bot is already paired, skip the QR scan.','在本机打开 127.0.0.1:8787，用本机令牌登录。已绑定云端的账号请跳过扫码。')}
+    after:t('Open 127.0.0.1:8787 and sign in with your local token. Only pair an unused ClawBot. Send one message and check that Pending increases by one.','在本机打开 127.0.0.1:8787，用本机令牌登录。只绑定空闲的 ClawBot，发一条私聊，检查「待回复」是否增加一条。')}
  ];
  const steps=[
   [t('WeChat','微信手机端'),t('Pair ClawBot','绑定 ClawBot'),t('Scan the QR code on your own dashboard and confirm on your phone. Keep one receiver per account.','扫描自己管理页上的二维码，在手机确认。一个账号只留一个接收端。')],
