@@ -24,7 +24,7 @@ npm ci
 npm run setup
 ```
 
-请在交互终端运行向导。按提示输入新地址，例如 `https://im-dot.your-subdomain.workers.dev`。换成你的实际子域和空闲名称，末尾不要加 `/mcp`。需要登录 Cloudflare 时运行 `npx wrangler login`，用 `npx wrangler whoami` 核对账号。登录后重新运行向导。多个账号时用环境变量 `CLOUDFLARE_ACCOUNT_ID` 指定目标账号 ID。向导会检查子域归属和名称是否空闲。输入 Worker 名称确认后，向导会预检、部署并探测服务。默认仅允许 ChatGPT 回调主机 `connectors.api.openai.com`。
+请在交互终端运行向导。向导会识别账号子域。回车接受建议地址，或填写新的完整地址，例如 `https://im-dot.your-subdomain.workers.dev`。换成你的实际子域和空闲名称，末尾不要加 `/mcp`。需要登录 Cloudflare 时运行 `npx wrangler login`，用 `npx wrangler whoami` 核对账号。登录后重新运行向导。多个账号时用环境变量 `CLOUDFLARE_ACCOUNT_ID` 指定目标账号 ID。向导会检查子域归属和名称是否空闲。输入 Worker 名称确认后，向导会预检、部署并探测服务。默认仅允许 ChatGPT 回调主机 `connectors.api.openai.com`。
 
 请私密备份 `.local/wrangler.jsonc` 和 `.local/secrets.json`。重复配置会保留原密钥。只剩一个文件或目标不同时，先找回原配置。向导只用于新部署。更新时核对原账号、目标和配置，再运行 `npm run ship`。
 

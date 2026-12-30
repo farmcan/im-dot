@@ -26,7 +26,7 @@ npm run setup
 
 Run setup in an interactive terminal. If prompted, run `npx wrangler login`, then restart setup. For multiple accounts, use `npx wrangler whoami` and set `CLOUDFLARE_ACCOUNT_ID` to the intended account ID.
 
-Enter a new root URL such as `https://im-dot.your-subdomain.workers.dev`. Use your actual subdomain and an unused Worker name. Leave off `/mcp`. Setup checks the account, subdomain and name. Type the Worker name to confirm. The wizard runs checks, deploys and probes the service. It allows only `connectors.api.openai.com` for event callbacks.
+Press Enter to accept the address suggested for your account, or enter a new root URL such as `https://im-dot.your-subdomain.workers.dev`. Use your actual subdomain and an unused Worker name. Leave off `/mcp`. Setup checks the account, subdomain and name. Type the Worker name to confirm. The wizard runs checks, deploys and probes the service. It allows only `connectors.api.openai.com` for event callbacks.
 
 Back up `.local/wrangler.jsonc` and `.local/secrets.json` privately as a pair. If either file is missing, restore the pair. For updates, verify the original account and target before running `npm run ship`. Setup is for new Workers only.
 

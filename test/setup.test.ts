@@ -75,16 +75,52 @@ test('new installation verifies ownership and requires confirmation before confi
   assert.ok(!JSON.stringify([f.output,f.prompts,f.commands,f.urls]).includes(token));
 });
 
+test('Enter proposes im-dot on the verified account, custom names and full URLs select the same target',async()=>{
+  const custom = origin.replace('im-dot','my-bridge');
+  for(const [input,name,expected] of [['','im-dot',origin],['my-bridge','my-bridge',custom],[custom+'/','my-bridge',custom]]){
+    const f=fixture();
+    f.answers.splice(0,2,input,name);
+    await setup(f.deps);
+    assert.ok(f.prompts[0].includes(origin));
+    assert.ok(f.prompts[1].includes(name));
+    assert.ok(f.urls[1].endsWith('/scripts/'+name+'/deployments'));
+    assert.deepEqual(f.commands.slice(2),[['configure','--','--origin',expected,'--callback-host','connectors.api.openai.com'],['ship']]);
+  }
+});
+
+test('an occupied default is never reused or automatically renamed',async()=>{
+  const f=fixture();
+  f.answers[0]='';
+  f.responses[1]=()=>Response.json({success:true,result:{deployments:[]}});
+  await assert.rejects(setup(f.deps),/npm run setup/);
+  assert.equal(f.prompts.length,1);
+  assert.deepEqual(f.commands,[['whoami'],['auth','token']]);
+  assert.equal(f.urls.length,2);
+});
+
+test('unverified subdomains are not displayed as a default',async()=>{
+  for(const subdomain of [undefined,null,'','-x','a--b','bad/name','x.example','\nprivate']){
+    const f=fixture();
+    f.responses[0]=()=>Response.json({success:true,result:{subdomain}});
+    await assert.rejects(setup(f.deps));
+    assert.equal(f.prompts.length,0);
+    assert.equal(f.urls.length,1);
+    assert.deepEqual(f.commands,[['whoami'],['auth','token']]);
+  }
+});
+
 test('cancellation and invalid input do not write configuration or deploy',async()=>{
   for(const answer of ['', 'no','yes','other']){
-    const f=fixture();f.answers[1]=answer;
+    const f=fixture();f.answers.splice(0,2,'',answer);
     await setup(f.deps);
     assert.deepEqual(f.commands,[['whoami'],['auth','token']]);
   }
-  const f=fixture();f.answers[0]=origin+'/mcp';
-  await assert.rejects(setup(f.deps));
-  assert.deepEqual(f.commands,[['whoami']]);
-  assert.equal(f.urls.length,0);
+  for(const input of [origin+'/mcp','-bad','a--b','foo.bar','a/b','my name','worker@host','https://im-dot.other.workers.dev']){
+    const f=fixture();f.answers[0]=input;
+    await assert.rejects(setup(f.deps));
+    assert.deepEqual(f.commands,[['whoami'],['auth','token']]);
+    assert.equal(f.urls.length,1);
+  }
 });
 
 test('missing, ambiguous or mismatched Cloudflare account stops before API requests',async()=>{

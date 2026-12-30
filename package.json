@@ -20,7 +20,8 @@
     "setup": "node scripts/setup.mjs",
     "local": "node scripts/local.mjs",
     "site:build": "node scripts/site.mjs",
-    "site:deploy": "npm run site:build && node scripts/publish-site.mjs"
+    "site:deploy": "npm run site:check && node scripts/publish-site.mjs",
+    "site:check": "npm run site:build && node scripts/check-site.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

@@ -1,0 +1,40 @@
+name: Setup feedback · 试装反馈
+description: Tell us where you got stuck or when the first reply arrived. 记录安装卡点或首次实收。
+title: "[Setup] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Leave out logs, private URLs, tokens, QR codes, account IDs, message content and screenshots.
+        反馈会公开。请勿粘贴日志、私人网址、令牌、二维码、账号、聊天内容或截图。
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Installation · 安装方式
+      options:
+        - Cloudflare Worker
+        - Local only · 仅本机
+        - Local with HTTPS · 本机加 HTTPS
+    validations:
+      required: true
+  - type: dropdown
+    id: progress
+    attributes:
+      label: Last completed step · 最后完成的一步
+      options:
+        - Checking prerequisites · 检查前置条件
+        - Dashboard opened · 打开管理页
+        - WeChat paired · 微信绑定
+        - ChatGPT authorized · ChatGPT 授权
+        - Subscription active · 订阅生效
+        - API accepted a reply · 接口受理
+        - Reply received on phone · 手机实收
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result · 结果
+      description: What happened next? Include setup time, OS, Node version, any manual help and a redacted error if useful. 说明耗时、系统、Node 版本、是否需要帮助及脱敏错误。
+    validations:
+      required: true
