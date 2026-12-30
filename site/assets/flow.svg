@@ -1,20 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-label="Example · A WeChat message and the reply from Dot">
-<title>Example · A WeChat message and the reply from Dot</title>
-<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#599483"/></pattern></defs>
-<rect width="1000" height="360" rx="26" fill="#10392e"/>
-<rect width="1000" height="360" rx="26" fill="url(#dots)" opacity=".33"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Example WeChat conversation">
+<title>Example WeChat conversation</title>
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#99d7b9"/></pattern></defs>
+<rect width="900" height="320" rx="26" fill="#10392e"/>
+<rect width="900" height="320" rx="26" fill="url(#dots)" opacity=".18"/>
 <g font-family="Arial,'PingFang SC','Microsoft YaHei',sans-serif">
-<rect x="34" y="28" width="532" height="304" rx="20" fill="#f2f5ef"/>
-<path d="M34 89h532" stroke="#d4dfd7"/>
-<text x="300" y="68" font-size="23" font-weight="bold" fill="#15372e" text-anchor="middle">ClawBot</text>
-<rect x="86" y="112" width="452" height="100" rx="16" fill="#a3ed89"/>
-<text fill="#143b2c" font-size="22"><tspan x="106" y="152">Give this a two-word title:</tspan><tspan x="106" y="184">“Cycling home along the river at dusk.”</tspan></text>
-<rect x="61" y="239" width="50" height="50" rx="15" fill="#10392e"/><circle cx="86" cy="264" r="9" fill="#adeda0"/>
-<rect x="124" y="233" width="208" height="62" rx="16" fill="white" stroke="#dce6dd"/>
-<text x="145" y="273" fill="#15372e" font-size="24" font-weight="bold">Sunset Ride</text>
-<text x="614" y="76" font-weight="bold" font-size="19" fill="#b2ed9c" letter-spacing="2">im-dot   /   EXAMPLE</text>
-<path d="M633 129v142" stroke="#77ac8c" stroke-width="2" stroke-dasharray="4 5"/>
-<g transform="translate(633 131)"><circle r="18" fill="#c2f6ae"/><text text-anchor="middle" y="7" font-size="19" fill="#10392e" font-weight="bold">1</text><text x="36" y="8" font-size="24" fill="#fff">You message ClawBot</text></g>
-<g transform="translate(633 201)"><circle r="18" fill="#c2f6ae"/><text text-anchor="middle" y="7" font-size="19" fill="#10392e" font-weight="bold">2</text><text x="36" y="8" font-size="24" fill="#fff">Your Dot replies</text></g>
-<g transform="translate(633 271)"><circle r="18" fill="#c2f6ae"/><text text-anchor="middle" y="7" font-size="19" fill="#10392e" font-weight="bold">3</text><text x="36" y="8" font-size="24" fill="#fff">Check the same chat</text></g>
+<text x="38" y="47" fill="#eaf8ef" font-size="24" font-weight="bold">ClawBot</text>
+<text x="862" y="46" text-anchor="end" font-size="18" fill="#b4d7c6">Example WeChat conversation</text>
+<path stroke="#689a86" opacity=".6" d="M38 66H862"/>
+<rect x="486" y="86" width="376" height="91" rx="19" fill="#a8ed8e"/>
+<text fill="#143b2c" font-size="23"><tspan x="509" y="124">How can I ask Sam for the draft</tspan><tspan x="509" y="155">without sounding pushy?</tspan></text>
+<circle cx="65" cy="242" r="27" fill="#b5eda3"/><circle cx="65" cy="242" r="9" fill="#10392e"/>
+<rect x="108" y="196" width="432" height="91" rx="19" fill="#f6faf6"/>
+<text fill="#15372e" font-size="23"><tspan x="131" y="234">Hey Sam, any idea when</tspan><tspan x="131" y="265">I can take a look at the draft?</tspan></text>
 </g></svg>

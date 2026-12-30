@@ -85,6 +85,9 @@ test('the dashboard defaults to Chinese and only accepts its fixed English langu
  try{
   const chinese=await (await mf.dispatchFetch(ORIGIN+'/')).text();
   assert.match(chinese,/<html lang="zh-CN">/);
+  assert.match(chinese,/管理令牌相当于管理页的登录密码/);
+  assert.match(chinese,/\.local\/secrets\.json<\/code>，复制 BRIDGE_TOKEN 的值/);
+  assert.match(chinese,/别发给 Dot 或其他人/);
   assert.match(chinese,/href="\/\?lang=en" lang="en">English<\/a>/);
   const invalid=await (await mf.dispatchFetch(ORIGIN+'/?lang=%3Cscript%3Eunsafe-lang')).text();
   assert.match(invalid,/<html lang="zh-CN">/);
@@ -95,6 +98,9 @@ test('the dashboard defaults to Chinese and only accepts its fixed English langu
   const html=await response.text();
   assert.match(html,/<html lang="en">/);
   assert.match(html,/Sign in to your dashboard/);
+  assert.match(html,/password for this dashboard/);
+  assert.match(html,/copy the value of BRIDGE_TOKEN/);
+  assert.match(html,/Never share it with Dot or anyone else/);
   assert.match(html,/href="\/" lang="zh-CN">简体中文<\/a>/);
   assert.match(html,/\.local\/secrets\.json/);
   assert.match(html,/<code>npm run token:copy<\/code>/);
@@ -205,6 +211,7 @@ test('the dashboard guides one private round trip without treating API acceptanc
    state.activeSubscriptions=1;
    step('check','copyMessage');
    assert.equal(elements.subscribe.open,false);
+   assert.match(elements.detail.textContent,en?/exactly one reply with the correct code/:/只收到一条回复，代号是否正确/);
    assert.equal(elements.expected.textContent,elements.sample.textContent);
    assert.match(elements.sample.textContent,en?/^lime-\d{4}$/:/^青柠-\d{4}$/);
    assert.equal(elements.sent.textContent,'8');

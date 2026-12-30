@@ -7,12 +7,18 @@
 | 用户要决定什么 | 参考证据 | 在 im-dot 上怎么做 |
 | --- | --- | --- |
 | 电脑能不能关 | [LocalSend](https://localsend.org/) 并列下载与 Web，[Coolify](https://coolify.io/) 并列云端与自建。点 [RustDesk](https://rustdesk.com/) 的 GitHub 下载入口后，用户要在[发布页](https://github.com/rustdesk/rustdesk/releases/tag/1.5.5)按系统和架构选包。 | 首页首屏给两个按钮。选 [Cloudflare](https://im-dot.pages.dev/zh/#cloudflare) 时电脑可休眠，选[本机](https://im-dot.pages.dev/zh/#local) 要保持在线。双语 README 分别给出两套完整命令。本机回环仅测收信，远端 Dot 需在首次启动前选 [HTTPS](local.md#https)。 |
-| 微信里会看到什么 | [Happy](https://happy.engineering/) 展示手机接手桌面任务，[ntfy](https://ntfy.sh/) 展示脚本发送与手机接收。[n8n](https://n8n.io/) 按任务展开流程。[Immich](https://immich.app/) 有下载和在线演示，[Ollama](https://ollama.com/) 用插画介绍产品。 | [首页](https://im-dot.pages.dev/zh/)可切换改标题、翻译和分账三段预设对话。切换时无需输入，不发网络请求。真实配对只在自己的管理页完成，公开站不提供登录沙盒，也不拿其他项目的星数或用户量背书。 |
-| 下一步在哪台设备做 | [Tailscale](https://tailscale.com/docs/how-to/quickstart) 分开添加两台设备，[Syncthing](https://docs.syncthing.net/intro/getting-started.html) 让双方互认后再放入文件。[Home Assistant](https://www.home-assistant.io/getting-started/onboarding/) 逐步说明操作结果和中断后如何继续。 | 管理页按状态展开当前步骤，分别提示手机扫码、在 ChatGPT 授权、让原 Dot 订阅和回手机核对。[部署指南](deploy.md)区分绑定、授权和订阅。 |
+| 微信里会看到什么 | [Happy](https://happy.engineering/) 展示手机接手桌面任务，[ntfy](https://ntfy.sh/) 展示脚本发送与手机接收。[n8n](https://n8n.io/) 按任务展开流程。[Immich](https://immich.app/) 有下载和在线演示，[Ollama](https://ollama.com/) 用插画介绍产品。 | [首页](https://im-dot.pages.dev/zh/)可切换回消息、找重点和写通知三段预设对话。切换时无需输入，不发网络请求。真实配对只在自己的管理页完成，公开站不提供登录沙盒，也不拿其他项目的星数或用户量背书。 |
+| 下一步在哪台设备做 | [Tailscale](https://tailscale.com/docs/how-to/quickstart) 分开添加两台设备，[Syncthing](https://docs.syncthing.net/intro/getting-started.html) 让双方互认后再放入文件。[Home Assistant](https://www.home-assistant.io/getting-started/onboarding/) 逐步说明操作结果和中断后如何继续。 | 管理页按状态展开当前步骤，分别提示手机扫码、在 ChatGPT 授权、让 Dot 订阅和回手机核对。[部署指南](deploy.md)区分绑定、授权和订阅。 |
 | 怎样才算收到 | [ntfy #2117](https://github.com/binwiederhier/ntfy/issues/2117) 报告打开应用后才见消息。[Uptime Kuma #4421](https://github.com/louislam/uptime-kuma/issues/4421) 报告测试通知成功，实际告警未到。 | 订阅生效后只发一次 `只回复 青柠-7421`，每次换码。在原私聊只收到一次正确代号才算实收。接口受理单列，连续追问另测。 |
 | 卡住时应该查哪里 | [Happy #1932](https://github.com/slopus/happy/issues/1932) 报告配对入口拒绝特定二维码。[OpenClaw #222741](https://github.com/openclaw/openclaw/issues/222741) 报告过期码被提示为无法识别或不安全。[LocalSend 排障表](https://github.com/localsend/localsend/blob/0ec50e5829e8cdb3e8b53379b25edccbdb42f47d/README.md?plain=1#L234-L244)按现象和收发平台区分处理。 | [按症状排障](deploy.md#没收到回复时)。扫码过期重新出码，授权停住保留微信绑定，订阅前来信补查队列，发送结果不明时先核对手机，避免重发。 |
 
 以上对照来自公开页面、文档和个别用户报告。未复现这些项目的故障，也未运行其安装器。im-dot 的实测单列在[验收记录](acceptance.md)。
+
+## 2026-12-30 文案复核
+
+再次看了 [LocalSend 中文首页](https://localsend.org/zh-CN)、[ntfy](https://ntfy.sh/) 和 [Syncthing](https://syncthing.net/)。LocalSend 一句话说明使用条件，ntfy 把发送动作和手机上的结果放在一起，Syncthing 先解释哪些设备参与同步。对应到 im-dot，首屏只回答在哪里和谁聊天。示例展示用户怎样在微信里拟一条回复，旁边说明哪些聊天会转给 Dot。部署选项再解释账号要求、扫码影响和费用。
+
+首版的翻译、分账、改标题没有体现微信场景。新版用一条包含充分上下文的提问展示结果，避免暗示 Dot 能读取别人的对话。测试耗时、接口受理和手机显示保留在[测试记录](acceptance.md)。首次使用者是否更容易完成安装，仍需按[既定指标](goals.md)观察。
 
 ## README 开头放什么
 

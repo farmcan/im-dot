@@ -88,17 +88,17 @@ a{color:var(--green);font-weight:600;text-underline-offset:3px}
 <div id="tools" hidden class="actions"><button id="status">${t('刷新状态','Refresh')}</button><button id="logout">${t('退出','Sign out')}</button></div></header>
 <p id="notice" role="status"></p>
 <section id="login">
-<p id="mode">${local?t('本地模式 · 微信收信','Local mode · WeChat inbox'):t('个人微信 · ChatGPT Dot','Personal WeChat · ChatGPT Dot')}</p>
+<p id="mode">${local?t('本机模式 · 接收微信消息','Local mode · WeChat inbox'):t('个人微信 · ChatGPT Dot','Personal WeChat · ChatGPT Dot')}</p>
 <h1>${t('登录管理页','Sign in to your dashboard')}</h1>
 <form id="auth" autocomplete="off"><label for="token">${t('管理令牌','Management token')}</label>
 <input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="${t('输入 BRIDGE_TOKEN','Enter BRIDGE_TOKEN')}">
 <button id="enter" class="primary">${t('登录','Sign in')}</button></form>
-<p class="fine">${t('令牌仅在当前页面使用。刷新或退出后需要重新输入。','The token stays in this tab. Sign in again after reloading or signing out.')}</p>
+<p class="fine">${t('管理令牌相当于管理页的登录密码。只有当前标签页会暂存它，刷新或退出后需重新输入。','Your management token acts as the password for this dashboard. This tab keeps it in memory until you reload or sign out.')}</p>
 <div id="help">
-<p>${t('在项目目录的','Open')} <code class="path">${secrets}</code> ${t('中找到 BRIDGE_TOKEN。请勿发给 Dot 或其他人。','in the project and find BRIDGE_TOKEN. Keep it out of chat.')}</p>
-<p>${t('macOS 可在项目目录运行以下命令复制令牌','On macOS, copy the token from your project directory')}</p>
+<p>${t('在 im-dot 项目目录里打开','In your im-dot folder, open')} <code class="path">${secrets}</code>${t('，复制 BRIDGE_TOKEN 的值。只在自己的管理页和授权页粘贴，别发给 Dot 或其他人。',' and copy the value of BRIDGE_TOKEN. Paste it only on your own dashboard or authorization page. Never share it with Dot or anyone else.')}</p>
+<p>${t('在 Mac 上，也可以在项目目录运行这条命令复制令牌。','On a Mac, you can also run this command in the project folder to copy the token.')}</p>
 <code>${copyToken}</code></div>
-${local?t('<p class="fine">本机可以收取微信来信。云端 Dot 需要稳定的公网 HTTPS 地址。</p>','<p class="fine">You can receive WeChat messages locally. Cloud-hosted Dot requires a stable public HTTPS URL.</p>'):''}
+${local?t('<p class="fine">本机模式可以接收微信消息。要让 Dot 回复，还需要稳定的公网 HTTPS 地址。</p>','<p class="fine">You can receive WeChat messages here. Dot needs a stable public HTTPS URL to reply.</p>'):''}
 </section>
 <div id="panel" hidden>
 <section id="summary">
@@ -109,59 +109,59 @@ ${local?t('<p class="fine">本机可以收取微信来信。云端 Dot 需要稳
 <details id="pair" class="stage">
 <summary><span class="number">01</span><span>${t('用手机微信绑定 ClawBot','Pair ClawBot in WeChat')}<span id="health"></span></span><span id="bound" class="tag"></span></summary>
 <div id="unbound">
-<p>${t('用本人微信「扫一扫」，在手机上确认绑定。只保留一个接收端，扫码可能替换 ClawBot 已连接的助手。','Use Scan in your own WeChat app and confirm on your phone. Pair only one receiver. Scanning may replace an existing ClawBot assistant.')}</p>
+<p>${t('扫码可能会替换 ClawBot 已连接的助手。请只用一个服务接收消息。用自己的微信扫码，在手机上确认绑定。','Scanning may replace your current ClawBot assistant. Use only one service to receive messages. Scan with your own WeChat account and confirm on your phone.')}</p>
 <div class="actions"><button id="connect" class="primary">${t('生成绑定二维码','Create QR code')}</button><button id="poll" hidden>${t('检查扫码结果','Check scan')}</button></div>
 <img id="qr" hidden tabindex="-1" alt="${t('用本人微信扫码绑定 ClawBot','Scan with WeChat to pair ClawBot')}">
 <p id="scan" role="status"></p>
 <form id="verify" hidden autocomplete="off"><label for="pin">${t('输入你手机上显示的 4 至 10 位数字','Enter the 4 to 10 digits shown on your phone')}</label>
 <div class="line"><input type="password" id="pin" inputmode="numeric" pattern="[0-9]{4,10}" maxlength="10" required autocomplete="off"><button class="primary">${t('确认验证码','Verify PIN')}</button></div></form>
 </div>
-<p id="paired" class="fine">${t('只接收扫码账号发来的 ClawBot 私聊。同一账号只保留一个接收端，无需重复扫码。','Only private ClawBot messages from the paired account enter this inbox. Keep one receiver and avoid pairing again.')}</p>
-<p id="pairHelp" tabindex="-1" class="warn" hidden>${t('检查手机是否确认绑定、是否有其他服务同时收信。先刷新状态，保留现有绑定。','Check that you confirmed on your phone and that no other service is polling ClawBot. Refresh before changing your pairing.')}</p>
+<p id="paired" class="fine">${t('这里只接收绑定账号发给 ClawBot 的私聊消息。请只用一个服务接收消息，无需重新扫码。','Only private messages you send to ClawBot from the paired account come through. Use one service at a time. No need to scan again.')}</p>
+<p id="pairHelp" tabindex="-1" class="warn" hidden>${t('先刷新状态，暂时别解绑。看看手机上是否已确认绑定，是否有其他服务也在接收 ClawBot 消息。','Refresh the status before changing the pairing. Check that you confirmed on your phone and that no other service is receiving ClawBot messages.')}</p>
 </details>
 ${local?'':`<details id="plugin" class="stage">
 <summary><span class="number">02</span><span>${t('授权 ChatGPT 插件','Authorize the ChatGPT plugin')}<span id="endpoint"></span></span><span class="tag" id="oauth"></span></summary>
 <button id="copyEndpoint" data-copy="endpoint">${t('复制 MCP 地址','Copy MCP URL')}</button>
 <ol class="steps">
-<li>${t('打开','Open')} <a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer">${t('ChatGPT 插件','ChatGPT Plugins')}</a>${t('，点加号添加自定义 MCP 服务器。名称填 im-dot，粘贴地址，认证选 OAuth。',', select + and add a custom MCP server. Name it im-dot, paste the URL and select OAuth.')}</li>
-<li>${t('安装插件。只在自己的域名输入管理令牌，切勿发到聊天里。等浏览器跳回 ChatGPT，再到本页刷新状态。','Install the plugin. Enter the token only on your own domain. Keep it out of chat. Wait for the browser to return to ChatGPT, then refresh status here.')}</li>
+<li>${t('打开','Open')} <a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer">${t('ChatGPT 插件','ChatGPT Plugins')}</a>${t('，点加号添加自定义 MCP 服务器。名称填 im-dot，粘贴地址，选择 OAuth。',', select + and add a custom MCP server. Name it im-dot, paste the URL and select OAuth.')}</li>
+<li>${t('安装插件。确认授权页是你自己的域名，再输入管理令牌。不要把令牌发到聊天里。等浏览器跳回 ChatGPT，再回这里刷新状态。','Install the plugin. Check that the authorization page is on your own domain before entering the token. Never put it in chat. Once the browser returns to ChatGPT, refresh the status here.')}</li>
 </ol>
 <p class="fine">${t('授权未完成时先检查插件连接，无需重新扫码。重新授权会替换原连接和订阅。','If authorization stalls, check your plugin connection. Keep your WeChat pairing. Reauthorizing replaces your connection and subscription.')}</p>
 </details>
 <details id="subscribe" class="stage">
-<summary><span class="number">03</span><span>${t('让原 Dot 订阅新消息','Subscribe with your existing Dot')}<span id="expiry"></span></span><span class="tag" id="events"></span></summary>
-<p>${t('把下方指令发到你原来的 ChatGPT Dot 对话，按提示确认。回到本页检查订阅到期时间。','Send these instructions in your existing ChatGPT Dot conversation. Confirm any prompts, then check the expiry time here.')}</p>
+<summary><span class="number">03</span><span>${t('让 Dot 订阅微信消息','Ask Dot to subscribe')}<span id="expiry"></span></span><span class="tag" id="events"></span></summary>
+<p>${t('打开 ChatGPT，把下面的指令发给你的 Dot，按提示确认。回到这里，等页面显示「订阅有效」和到期时间。','In ChatGPT, send the instructions below to your Dot and confirm any prompts. Come back here and wait for “Active” and an expiration time.')}</p>
 <div class="copy"><span id="instruction">${t('请用 im-dot 订阅 message.created，仅处理我绑定的微信本人私聊。用 wechat_receive 读取新消息，按原 messageId 用 wechat_reply 回复一次。按需用 wechat_read_media 读取附件，仅在我明确要求原件时改用 wechat_reply_media。结果不明时不要重发。其他操作先征得我的同意。','Use im-dot to subscribe to message.created for my own paired WeChat private chat only. Read new messages with wechat_receive. Reply once with wechat_reply using the original messageId. Use wechat_read_media as needed. Use wechat_reply_media instead of text only when I explicitly request the original attachment. If the outcome is unknown, do not resend. Ask me before doing anything else.')}</span><button id="copyInstruction" data-copy="instruction">${t('复制指令','Copy instructions')}</button></div>
 <p id="attempt" class="fine" tabindex="-1"></p>
 <div class="warn" id="callback" hidden><span id="guidance"></span>
 <div id="deploy" hidden><code id="command"></code>${t('部署完成后刷新状态，再让 Dot 订阅一次。','Refresh after deploying, then ask Dot to subscribe again.')}</div></div>
-<p class="fine">${t('订阅最长 24 小时，自动续订尚未验证。订阅前的来信不会补发通知，可让原 Dot 用 wechat_receive 查看积压，先核对手机再决定是否回复。','Subscriptions last up to 24 hours. Automatic renewal is unverified. Earlier messages do not trigger new events. Ask Dot to check wechat_receive and compare with your phone before requesting replies.')}</p>
-<p id="failure" tabindex="-1" class="warn" hidden>${t('部分事件未能通知 Dot。请让 Dot 用 wechat_receive 检查待回复消息，先核对微信记录，避免重复回复。','Some notifications failed. Ask Dot to inspect wechat_receive. Check your chat before requesting replies.')}</p>
+<p class="fine">${t('每次订阅最长 24 小时，自动续订还没验证。订阅前的消息不会补发通知。可让 Dot 用 wechat_receive 查看这些消息，先检查手机上有没有回复，再决定是否让 Dot 回复。','Subscriptions last up to 24 hours. Automatic renewal is unverified. Dot gets no alerts for earlier messages. Ask Dot to check for them with wechat_receive. Look for replies on your phone before asking Dot to respond.')}</p>
+<p id="failure" tabindex="-1" class="warn" hidden>${t('有些新消息没能通知到 Dot。请让 Dot 用 wechat_receive 检查待回复的消息。先看微信聊天记录，避免重复回复。','Some notifications failed. Ask Dot to check pending messages with wechat_receive. Check your WeChat history first to avoid duplicate replies.')}</p>
 </details>`}
 <details id="check" class="stage">
-<summary><span class="number">${local?'02':'04'}</span>${local?t('检查微信来信','Check your inbox'):t('在手机微信核对回复','Check the reply on your phone')}<span class="tag" id="manual"></span></summary>
-${local?`<p>${t('保持本机服务运行，记下待回复数。用本人微信给 ClawBot 私发一条无隐私的测试消息，刷新记录，检查待回复数是否增加。','Note the pending count, send ClawBot one harmless private message from your paired account and refresh the counts. Check that the pending count increases. Keep the local service running.')}</p>
-<p class="fine">${t('本机收件箱不会自己回复。云端 Dot 需要稳定的公网 HTTPS 地址。','This inbox cannot answer on its own. A cloud-hosted Dot needs a stable public HTTPS URL.')}</p>`:`
-<p id="waitForSetup">${t('先完成绑定、授权和订阅，再发一条新私聊测试。','Pair WeChat, authorize the plugin and subscribe before sending a new test message.')}</p>
+<summary><span class="number">${local?'02':'04'}</span>${local?t('测试能否收到微信消息','Test incoming messages'):t('在手机上查看回复','Check the reply on your phone')}<span class="tag" id="manual"></span></summary>
+${local?`<p>${t('保持本机服务运行，记下「待回复」的数字。用绑定的微信账号给 ClawBot 私发一条不含隐私的测试消息。点「刷新记录」，看看「待回复」是否增加了 1。','Keep the local service running and note the Pending count. Send one private message to ClawBot from your paired account. Leave out sensitive information. Select Refresh counts and check that Pending goes up by one.')}</p>
+<p class="fine">${t('这里只测试能否收到消息，不会自动回复。要让 Dot 回复，还需要稳定的公网 HTTPS 地址。','This test only checks incoming messages. Dot needs a stable public HTTPS URL to reply.')}</p>`:`
+<p id="waitForSetup">${t('先绑定微信、授权插件并订阅消息，再发一条新消息测试。','Pair WeChat, authorize the plugin and subscribe before sending a new test message.')}</p>
 <div id="phoneTest" hidden>
-<p id="hold" hidden>${t('还有消息待核对。若已发过测试消息，请先核对原会话，不要重发。','Check outstanding replies in the original chat. Do not resend the test message.')}</p>
-<p id="sendOnce">${t('用已绑定的微信给 ClawBot 私发下面这句话，只发一次。','On your phone, send this once in the paired ClawBot chat.')}</p>
+<p id="hold" hidden>${t('还有消息在处理，或需要你确认。发过测试消息的话，先看看微信里有没有回复，不要重发。','Some replies are pending or unconfirmed. Check the ClawBot chat on your phone. Do not resend the test message.')}</p>
+<p id="sendOnce">${t('用绑定的微信账号给 ClawBot 私发下面这句话，只发一次。','Send this message once in your private chat with ClawBot on your phone.')}</p>
 <div class="line" id="trial"><span id="message">${t('只回复 ','Reply only with ')}<strong id="sample"></strong></span><button id="copyMessage" data-copy="message">${t('复制消息','Copy message')}</button></div>
-<p>${t('在手机原会话核对，只收到一次 ','Check the same chat on your phone for exactly one reply containing only ')}<strong id="expected"></strong>${t(' 才算通过。重新加载页面会更换代号。','. Reloading this page changes the code.')}</p>
-<details id="optional"><summary>${t('可选 · 再测两轮追问','Optional · Test a follow-up conversation')}</summary>
-<p>${t('换个新代号，发「记住代号橙子 583，只回收到」。等收到一次「收到」后，再问「刚才的代号是什么？只回代号」。在同一私聊核对代号和次数。','Choose a fresh code. Send “Remember orange-583. Reply only OK.” Wait for one OK, then ask “What was the code? Reply only with the code.” Check for exactly one correct reply in the same chat.')}</p>
+<p>${t('在手机上打开刚才的聊天。应该只收到一条回复，内容只有 ','In the same chat on your phone, look for exactly one reply containing only ')}<strong id="expected"></strong>${t('。刷新页面会换一个代号。','. Reloading this page changes the code.')}</p>
+<details id="optional"><summary>${t('可选 · 试试 Dot 能否记住上一条消息','Optional · Test a follow-up')}</summary>
+<p>${t('换个新代号，发「记住代号橙子 583，只回收到」。等收到一次「收到」后，再问「刚才的代号是什么？只回代号」。看看 Dot 是否只回复了一次，代号是否正确。','Choose a fresh code. Send “Remember orange-583. Reply only OK.” Wait for one OK, then ask “What was the code? Reply only with the code.” Check for exactly one correct reply in the same chat.')}</p>
 </details>
 </div>`}
 </details>
 <div id="history">
 <div class="line"><h2>${t('收发记录','Message counts')}</h2><button id="refresh">${t('刷新记录','Refresh counts')}</button></div>
 <div id="counts" tabindex="-1"><div>${t('待回复','Pending')}<b id="pending"></b></div><div>${t('发送中','Sending')}<b id="sending"></b></div><div>${t('接口受理','API accepted')}<b id="sent"></b></div><div>${t('结果不明','Unknown')}<b id="uncertain"></b></div></div>
-<p id="warning" class="warn" tabindex="-1" hidden>${t('有发送结果未确认。请先核对微信原会话，不要重发。','Some replies have an unknown outcome. Check the original chat. Do not resend.')}</p>
-<p class="fine">${t('「接口受理」累计统计微信接口接受的回复，无法证明手机已收到。页面可见且空闲时每 20 秒更新一次。','The API count includes every reply accepted by WeChat. It cannot confirm delivery to your phone. Counts refresh every 20 seconds while this page is visible and idle.')}</p>
+<p id="warning" class="warn" tabindex="-1" hidden>${t('有些回复无法确认是否发出。先在手机上查看和 ClawBot 的聊天记录，不要重发。','We could not confirm whether some replies went through. Check the ClawBot chat on your phone. Do not resend.')}</p>
+<p class="fine">${t('「接口受理」统计微信接口已接受的回复总数，无法证明手机已收到。页面可见且空闲时，每 20 秒更新一次。','“API accepted” counts replies accepted by WeChat. It cannot confirm delivery to your phone. Counts refresh every 20 seconds while this page is visible and idle.')}</p>
 </div>
 </section>
 <footer><details><summary>${t('管理连接','Manage connections')}</summary>
-<p class="fine">${t('每条来信可回复一次文字，或回传其中一件原附件，单件最多 3 MiB。停用前先核对待回复消息。','Each incoming message allows one text reply or one original attachment up to 3 MiB. Check pending replies before disconnecting.')}</p>
+<p class="fine">${t('每条消息只能回复一次。可以回一条文字，也可以把消息里的一个附件原样发回（最多 3 MiB）。断开前请先查看待回复的消息。','Each message gets at most one reply, either text or one of its original attachments (up to 3 MiB). Check pending messages before disconnecting.')}</p>
 <div class="actions"><button id="disconnect">${t('断开微信绑定','Disconnect WeChat')}</button>${local?'':`<button id="revoke">${t('撤销 OAuth 授权','Revoke OAuth access')}</button>`}</div>
 </details></footer>
 </div></main>
@@ -214,7 +214,7 @@ function subscription(data){
     if(!last)hint=t('当前未配置回调。先请 Dot 尝试订阅，再刷新状态，核对本次请求的主机和时间。','Callbacks are disabled. Ask Dot to subscribe, then check the host and time of the request.');
     else if(canConfigure)hint=t('请确认上方请求来自你刚发起的订阅。确认后在项目根目录依次运行以下命令，预检成功后再部署。','Verify that you just requested this subscription. Run these commands in the project directory. Deploy only after preflight passes.');
     else hint=t('请先打开实际部署的 workers.dev 管理页，再核对回调配置。','Open the dashboard on your deployed workers.dev domain and check callbacks.');
-  }else if(!data.activeSubscriptions&&last)hint=t('已收到订阅请求，尚未生效。请检查原 Dot 的授权提示，再刷新状态。','Request received. Check Dot for approvals and refresh to confirm activation.');
+  }else if(!data.activeSubscriptions&&last)hint=t('订阅还没生效。看看 Dot 是否在等你确认，再刷新状态。','Request received. Check Dot for approvals and refresh to confirm activation.');
   $('guidance').textContent=hint;$('callback').hidden=!hint;
   const failed=Number.isSafeInteger(data.failedEvents)?data.failedEvents:null;
   $('expiry').textContent=!data.subscriptionExpiresAt&&!failed?'':t('订阅到期 · ','Expires · ')+(data.subscriptionExpiresAt?localTime(data.subscriptionExpiresAt):'—')+t('　投递失败 · ','　Failed events · ')+(failed??'—');
@@ -252,7 +252,7 @@ function pairing(){
   if(!$('verify').hidden)return show('pair','pin',t('填写验证码','Enter PIN'),t('查看手机验证码','Check your phone for a PIN'),t('在此页输入微信显示的数字，别发到聊天里。','Enter the digits from WeChat here. Keep them out of chat.'));
   if(!qr.hidden)return show('pair','qr',t('查看二维码','View QR code'),t('在手机微信完成绑定','Finish pairing in WeChat'),qrStatus.textContent,qrStatus.classList.contains('warn'));
   if(qrStatus.textContent)return show('pair','connect',t('查看绑定选项','View options'),t('绑定尚未完成','Pairing incomplete'),qrStatus.textContent,true);
-  show('pair','connect',t('前往绑定','Go to pairing'),t('先绑定本人微信','Pair your WeChat account'),t('准备好手机，在下方生成二维码。','Have your phone ready and create a QR code below.'));
+  show('pair','connect',t('前往绑定','Go to pairing'),t('先绑定你的微信','Pair your WeChat account'),t('准备好手机，在下方生成二维码。','Have your phone ready and create a QR code below.'));
 }
 function overview(data){
   const counts=data.messageCounts;
@@ -261,10 +261,10 @@ function overview(data){
   const stale=data.lastPoll&&Date.now()-new Date(data.lastPoll).getTime()>120000;
   const health=$('health');
   const pollError=!!(data.connected&&(paused||stale||data.lastError));
-  health.textContent=!data.connected?'':paused?t('收信暂停至 ','Polling paused until ')+localTime(data.pausedUntil):
-    data.lastError?t('上次收信失败，请稍后检查微信连接。','Last poll failed. Check your WeChat connection shortly.'):
-    stale?t('超过 2 分钟未成功收信，上次检查 · ','No successful poll for over 2 minutes. Last check · ')+localTime(data.lastPoll):
-    data.lastPoll?t('上次收信检查 · ','Last successful poll · ')+localTime(data.lastPoll):t('等待首次收信检查','Waiting for the first poll');
+  health.textContent=!data.connected?'':paused?t('暂停接收微信消息，预计恢复时间 · ','Polling paused until ')+localTime(data.pausedUntil):
+    data.lastError?t('上次检查新消息时出错了，请稍后检查微信连接。','Could not check for messages. Check your WeChat connection shortly.'):
+    stale?t('已超过 2 分钟无法检查新消息。上次成功时间 · ','No successful check for over 2 minutes. Last check · ')+localTime(data.lastPoll):
+    data.lastPoll?t('上次检查新消息 · ','Last checked for messages · ')+localTime(data.lastPoll):t('等待首次检查新消息','Waiting for the first check');
   $('pairHelp').hidden=!pollError;
   const ready=data.connected&&!pollError&&(local||data.oauthConnected&&data.activeSubscriptions>0&&!badHost);
   const busyInbox=counts?.uncertain||counts?.sending||counts?.pending||data.pending;
@@ -277,19 +277,19 @@ function overview(data){
   }
   const records=t('查看记录','View counts');
   if(!data.connected)return pairing();
-  if(counts?.uncertain)return show('check','warning',records,t('有回复需要核对','Check your replies'),t('发送结果不明。先在手机核对原会话，不要重发。','Outcome unknown. Check the original chat on your phone. Do not resend.'),true);
+  if(counts?.uncertain)return show('check','warning',records,t('有回复需要核对','Check your replies'),t('无法确认回复是否发出。先在手机上查看和 ClawBot 的聊天记录，不要重发。','Outcome unknown. Check the original chat on your phone. Do not resend.'),true);
   if(pollError)return show('pair','pairHelp',t('检查绑定','Check pairing'),t('检查微信连接','Check WeChat'),health.textContent,true);
-  if(local)return show('check','refresh',records,t('本地模式 · 微信已绑定','Local mode · WeChat paired'),t('用微信发一条测试消息，核对待回复数是否增加。','Send a test message and check for an increase in the pending count.'));
+  if(local)return show('check','refresh',records,t('本机模式 · 微信已绑定','Local mode · WeChat paired'),t('给 ClawBot 发一条测试消息，看看「待回复」是否增加了 1。','Send ClawBot one test message. Check that Pending goes up by one.'));
   if(badHost)return show('subscribe','attempt',t('核对主机','Check host'),t('请核对回调主机','Verify the callback host'),$('guidance').textContent,true);
   if(!data.oauthConnected)return show('plugin','copyEndpoint',t('查看 MCP 地址','View MCP URL'),t('授权 ChatGPT 插件','Authorize the ChatGPT plugin'),t('复制地址，到 ChatGPT 插件里添加自定义 MCP 服务器。','Add a custom MCP server in ChatGPT Plugins using your URL.'));
   if(!data.activeSubscriptions){
     if(!data.callbackConfigured&&data.lastCallbackAttempt)return show('subscribe','attempt',t('核对请求','Check request'),t('检查订阅请求','Review the subscription request'),t('核对回调主机和时间，确认来自你刚才的操作。','Check the host and time against your own request.'),true);
-    return show('subscribe','copyInstruction',t('查看订阅指令','View instructions'),t('让原 Dot 订阅新消息','Subscribe with your existing Dot'),t('把指令发到原 Dot 对话。看到有效订阅和到期时间后再测试。','Send the instructions to your existing Dot. Check for an active subscription and expiry before testing.'));
+    return show('subscribe','copyInstruction',t('查看订阅指令','View instructions'),t('让 Dot 订阅微信消息','Ask Dot to subscribe'),t('在 ChatGPT 里把指令发给你的 Dot。等这里显示「订阅有效」和到期时间后再测试。','Send the instructions to your Dot in ChatGPT. Wait for “Active” and an expiration time before testing.'));
   }
-  if(data.failedEvents>0)return show('subscribe','failure',t('查看处理方法','Review failures'),t('有事件未送达 Dot','Some notifications failed'),$('failure').textContent,true);
+  if(data.failedEvents>0)return show('subscribe','failure',t('查看处理方法','Review failures'),t('有些通知没能发给 Dot','Some notifications failed'),$('failure').textContent,true);
   if(counts?.sending)return show('check','counts',records,t('回复发送中','Sending a reply'),t('请稍候，先不要重发。','Please wait. Do not resend.'));
-  if(counts?.pending||data.pending)return show('check','counts',records,t('有消息等待回复','Messages pending'),t('检查原 Dot 是否在等待确认。订阅前的来信需用 wechat_receive 补查。','Check Dot for approval prompts. Earlier messages need a separate wechat_receive check.'));
-  show('check','copyMessage',t('查看测试消息','View test message'),t('在手机微信核对回复','Check the reply on your phone'),t('订阅有效。用手机发一条短消息，在原私聊核对代号和回复次数。','Subscription active. Send one message and check the code and reply count in the same chat.'));
+  if(counts?.pending||data.pending)return show('check','counts',records,t('有消息等待回复','Messages pending'),t('看看 Dot 是否在等你确认。如果是订阅前的消息，请让 Dot 用 wechat_receive 查看。','Check Dot for approval prompts. Ask Dot to use wechat_receive to check messages sent before you subscribed.'));
+  show('check','copyMessage',t('查看测试消息','View test message'),t('在手机上查看回复','Check the reply on your phone'),t('订阅已生效。给 ClawBot 发一条测试消息，看看手机上是否只收到一条回复，代号是否正确。','Your subscription is active. Send ClawBot one test message. Look for exactly one reply with the correct code.'));
 }
 function display(data){
   if(typeof data.connected!=='boolean')throw Error();
