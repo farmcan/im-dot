@@ -7,6 +7,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const read=file=>readFileSync(join(root,file),'utf8');
 const {homepage,repository,version}=JSON.parse(read('package.json'));
 const repo=repository.url.replace(/^git\+/,'').replace(/\.git$/,'');
+const deploy='https://deploy.workers.cloudflare.com/?url='+repo;
 function assertFile(ref,source){
   const [file,fragment]=ref.split('#');
   const target=join(root,file);
@@ -32,14 +33,18 @@ for(const name of assets){
 for(const [file,lang,other] of [['index.html','en','/zh/'],['zh/index.html','zh-CN','/']]){
   const html=read('dist/'+file);
   for(const expected of ['lang="'+lang+'"','href="'+other+'"','v'+version,repository.url.slice(4),
-    'npm run setup','data-mode="setup"','data-mode="local"','id="copy-setup"','id="copy-local"','id="local"','id="cloudflare"','id="panel-setup"','id="panel-local"'])
+    'npm run setup','data-mode="setup"','data-mode="local"','id="copy-setup"','id="copy-local"','id="local"','id="cloudflare"','id="panel-setup"','id="panel-local"',
+    'id="copy-agent"','data-copy="agent"','id="architecture"','href="#architecture"','im-dot · SQLite',lang==='en'?'MCP events':'MCP 事件'])
     assert.ok(html.includes(expected),file+' missing '+expected);
   for(const [,link] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('#'))assert.ok(html.includes('id="'+link.slice(1)+'"'));
     else if(link.startsWith(repo+'/blob/main/'))assertFile(link.slice((repo+'/blob/main/').length),file);
-    else assert.ok([repo,homepage,homepage+'zh/','/','/zh/'].includes(link)||assets.includes(link.slice(1)),link);
+    else assert.ok([deploy,repo,homepage,homepage+'zh/','/','/zh/'].includes(link)||assets.includes(link.slice(1)),link);
   }
   const readme=read(lang==='en'?'README.md':'README.zh-CN.md');
+  const prompt=html.match(/<code id="code-agent">([^<]+)<\/code>/)?.[1];
+  assert.ok(prompt?.includes(repo+'/blob/main/INSTALL.md')&&readme.includes(prompt),file+' agent prompt drifted from the README');
+  assert.ok(html.includes('href="'+deploy+'"')&&readme.includes(deploy),file+' Cloudflare entry point drifted from the README');
   for(const key of ['setup','local']){
     const shell='git clone '+repository.url.slice(4)+'\ncd im-dot\nnpm ci\nnpm run '+key;
     assert.ok(html.includes('<code id="code-'+key+'">'+shell+'</code>')&&readme.includes('```sh\n'+shell+'\n```'),file+' commands drifted from the README');

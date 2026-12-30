@@ -80,3 +80,22 @@ test('refuses a symlinked deployment directory', t => {
   assert.notEqual(run(origin).status, 0);
   assert.ok(!existsSync(join(cwd, 'secrets.json')));
 });
+
+test('Deploy to Cloudflare imports a clean template and never calls the local deployment',()=>{
+  const files=(file:string)=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  const config=JSON.parse(files('wrangler.jsonc')), pkg=JSON.parse(files('package.json'));
+  assert.equal(files('.dev.vars.example').trim(),'BRIDGE_TOKEN=');
+  assert.ok(pkg.cloudflare.bindings.BRIDGE_TOKEN.description);
+  assert.equal(pkg.scripts.deploy,undefined,'button defaults to npx wrangler deploy');
+  assert.doesNotMatch(pkg.scripts.build,/\.local/);
+  assert.match(pkg.scripts.ship,/npm run deploy:configured/);
+  assert.match(pkg.scripts['deploy:configured'],/--config \.local/);
+  assert.equal(config.workers_dev,true);
+  assert.equal(config.preview_urls,false);
+  assert.equal(config.vars.APP_ORIGIN,'workers.dev');
+  assert.equal(config.vars.CALLBACK_HOSTS,'connectors.api.openai.com');
+  assert.equal(config.vars.EVENTS_DISCOVERY_ENABLED,'true');
+  assert.equal(config.vars.BRIDGE_TOKEN,undefined);
+  assert.equal(config.account_id,undefined);
+  assert.deepEqual(config.durable_objects.bindings.map((b:{name:string})=>b.name),['ACCOUNTS','OAUTH']);
+});

@@ -11,9 +11,21 @@
 - **微信**　确认自己的微信能用 ClawBot。**扫码可能替换已连接的助手。** 同一个 ClawBot 只用一个服务接收消息。
 - **ChatGPT**　打开你要连接的 Dot。部署前，确认账号和工作区允许[添加自定义 MCP 服务器](https://developers.openai.com/plugins/deploy/connect-chatgpt)和[用 MCP 事件触发任务](https://developers.openai.com/plugins/build/mcp-events)。
 - **Cloudflare**　需要 [`workers.dev` 子域](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)和使用 Workers、SQLite Durable Objects 的权限。绑定后，Worker 会定期检查微信，即使没有新消息也会消耗资源。请先了解 [Cloudflare 计费](https://developers.cloudflare.com/durable-objects/platform/pricing/)和自己的 ChatGPT 用量限制。
-- **电脑和手机**　电脑上需要 Git、Node.js 22 和 npm。我们用 macOS 和 Node.js 22.21.1 测试过。手机用来扫码和查看回复。
+- **部署方式**　浏览器一键部署需要 GitHub 或 GitLab。选择命令行才需要 Git、Node.js 22 和 npm。也可以把[安装指令](../README.zh-CN.md#一句话安装)复制给你的 Agent。
 
 ## 2. 部署到自己的 Cloudflare
+
+### 浏览器一键部署
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/farmcan/im-dot)
+
+1. 登录自己的 Cloudflare 账号，按提示连接 GitHub 或 GitLab。核对来源是 `farmcan/im-dot`，用新仓库和未占用的 Worker 名称。已有连接先核对管理页，无需重复创建。
+2. 用密码管理器生成并保存至少 32 位的随机字母数字密码，填进密钥栏 `BRIDGE_TOKEN`。这是你新设的管理密码，勿填 Cloudflare API 令牌。保留其他默认值，包括 `APP_ORIGIN=workers.dev`。无需提前知道完整域名。
+3. 确认后，Cloudflare 会把代码复制到你的仓库，创建 Worker 和两个 SQLite Durable Objects。打开部署详情中的正式 HTTPS 地址，跳到第 3 步。使用这个副本更新服务，推送前先核对自动部署设置。
+
+[官方部署按钮说明](https://developers.cloudflare.com/workers/platform/deploy-buttons/) · [授权和消息流向图](architecture.md#部署与授权)
+
+### 命令行部署
 
 已有源码时，在项目根目录从 `npm ci` 开始。
 
@@ -57,11 +69,11 @@ npm run ship
 
 ## 3. 用微信扫码
 
-打开自己部署的根地址。项目官网没有登录框。**管理令牌就是你的管理页密码。** 在项目目录里打开下表对应的文件，找到 `BRIDGE_TOKEN`，用它后面的值登录。
+打开自己部署的根地址。项目官网没有登录框。**管理令牌就是你的管理页密码。** 一键部署请用刚才保存的密码。用命令行部署时，从对应文件里找到 `BRIDGE_TOKEN` 的值。
 
 | 运行方式 | 私有文件 | macOS 复制命令 |
 | --- | --- | --- |
-| Cloudflare Worker | `.local/secrets.json` | `npm run token:copy` |
+| Cloudflare CLI | `.local/secrets.json` | `npm run token:copy` |
 | 本机 HTTPS | `.local/local/secrets.json` | 在另一终端运行 `npm run token:copy -- --local` |
 
 拿到令牌的人能管理整个服务。只在自己的管理页和 OAuth 授权页输入，别发给 Dot 或其他人，也别放进网址、截图或问题报告。用完清空剪贴板。如果开启了剪贴板历史或跨设备同步，建议手动输入。
@@ -97,8 +109,9 @@ npm run ship
 
 | 现象 | 下一步 |
 | --- | --- |
-| 新 Worker 地址打不开 | 核对账号、Worker 名称和域名解析。域名生效后用 `npm run smoke` 重新做只读检查，先不要重复部署。 |
-| 找不到登录框，或令牌无效 | 打开自己部署的地址，按第 3 步核对令牌文件。整页刷新后需要重新登录。 |
+| 新 Worker 地址打不开 | 核对账号、Worker 名称和正式网址。新地址可能暂时返回 404，稍等几分钟再刷新。命令行部署可重跑 `npm run smoke`，先不要重复部署。 |
+| 提示先设置 BRIDGE_TOKEN | 在对应 Worker 的设置 → 变量和密钥中新增名为 `BRIDGE_TOKEN` 的密钥，私下保存密码并重新部署，勿提交到仓库。 |
+| 找不到登录框，或令牌无效 | 打开自己部署的地址，核对第 2 步保存的密码或第 3 步中的文件。整页刷新后需要重新登录。 |
 | 「上次检查新消息」的时间不更新 | 检查手机是否确认绑定、是否另有接收端。若显示「暂停接收微信消息」，等到页面注明的时间再刷新状态。 |
 | 授权页停住 | 确认服务器地址以 `/mcp` 结尾，授权页属于自己的域名。保留微信绑定，回插件页重连，成功后让 Dot 重新订阅。 |
 | 已授权，无有效订阅 | 把管理页的订阅指令发给 Dot，查看 ChatGPT 确认提示及订阅到期时间。若回调主机与 `connectors.api.openai.com` 不同，暂停并核对插件来源。 |

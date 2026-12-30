@@ -9,9 +9,21 @@ import QRCode from 'qrcode';
 export {WeixinAccount};
 export default {async fetch(request:Request,env:Env):Promise<Response>{
  const url=new URL(request.url);
+ // Cloudflare assigns the hostname after template import. Accept only its HTTPS
+ // production route, never Origin, forwarding headers, a custom host or a preview.
+ const fromButton=env.APP_ORIGIN==='workers.dev';
+ if(fromButton){
+  const labels=/^([a-z0-9-]{1,63})[.]([a-z0-9-]{1,63})[.]workers[.]dev$/.exec(url.hostname);
+  if(url.protocol!=='https:'||url.port||url.username||url.password||!labels||
+     labels.slice(1).some(s=>/^-|-$|--/.test(s)))return new Response('Invalid Worker URL',{status:403});
+  // Cloudflare can reuse env across requests. Keep the resolved issuer request-local.
+  env={...env,APP_ORIGIN:url.origin};
+  if((env.BRIDGE_TOKEN?.trim().length??0)<32)
+   return new Response('Set BRIDGE_TOKEN in Worker secrets to a random password of at least 32 characters, then deploy again. / 请在 Worker 密钥中设置至少 32 位的随机管理密码 BRIDGE_TOKEN 并重新部署。',{status:503,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8'}});
+ }
  if(url.pathname==='/' && request.method==='GET'){
   const localRuntime='LOCAL_RUNTIME' in env && env.LOCAL_RUNTIME==='true';
-  return setupPage(url,localRuntime);
+  return setupPage(url,localRuntime,fromButton);
  }
  const oauth=await handleOAuth(request,env);if(oauth)return oauth;
  const origin=request.headers.get('Origin');

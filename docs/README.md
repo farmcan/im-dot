@@ -5,7 +5,7 @@
 | 我们怎样一起验收 | [目标与指标](goals.md) · [实测记录](acceptance.md) |
 | 哪些项目已实现过 | [调研与版本](research.md) · [来源与许可](../THIRD_PARTY_NOTICES.md) |
 | 数据经过哪里，有什么限制 | [架构与数据](architecture.md) |
-| 怎么自己部署、检查或停止 | [云端部署](deploy.md) · [本地运行](local.md) |
+| 怎么自己部署、检查或停止 | [给 Agent 的安装指引](../INSTALL.md) · [云端部署](deploy.md) · [本地运行](local.md) |
 | 怎么维护双语介绍与发布 | [维护步骤](maintenance.md) · [开源项目调研](launch-research.md) |
 | 接下来做什么 | [实施计划](plan.md) · [QQ、钉钉与抖音](channels.md) |
 

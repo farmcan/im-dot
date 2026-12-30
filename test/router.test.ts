@@ -233,3 +233,45 @@ test('the dashboard guides one private round trip without treating API acceptanc
   assert.equal(calls(),0);
  }finally{await mf.dispose();}
 });
+
+test('Cloudflare template binds OAuth and management to the production Worker URL only',async()=>{
+ const {mf,calls}=await harness({APP_ORIGIN:'workers.dev',CALLBACK_HOSTS:'connectors.api.openai.com'});
+ try {
+  for(const target of ['https://im-dot.acme.workers.dev','https://new-name.example.workers.dev']){
+   const html=await (await mf.dispatchFetch(target+'/?lang=en')).text();
+   assert.match(html,/saved during Cloudflare setup/);
+   assert.doesNotMatch(html,/\.local\/|npm run token:copy/);
+   const headers={'X-Forwarded-Host':'example.invalid','X-Forwarded-Proto':'http'};
+   const meta=await mf.dispatchFetch(target+'/.well-known/oauth-authorization-server',{headers});
+   assert.equal((await meta.json() as {issuer:string}).issuer,target);
+   const resource=await mf.dispatchFetch(target+'/.well-known/oauth-protected-resource/mcp');
+   assert.equal((await resource.json() as {resource:string}).resource,target+'/mcp');
+   const status=(origin:string,key?:string)=>mf.dispatchFetch(target+'/api/status',{headers:{Origin:origin,...(key?{Authorization:'Bearer '+key}:{})}});
+   assert.equal((await status(target)).status,401);
+   assert.equal((await status(ORIGIN,TOKEN)).status,403);
+   const ok=await status(target,TOKEN);
+   assert.equal(ok.status,200);
+   assert.equal((await ok.json() as {callbackConfigured:boolean}).callbackConfigured,true);
+  }
+  for(const bad of [ORIGIN,'https://im-dot.acme.workers.dev.invalid','https://v--im-dot.acme.workers.dev',
+   'https://im-dot.acme.workers.dev:8443','https://a.b.c.workers.dev','http://im-dot.acme.workers.dev','https://-im.acme.workers.dev']){
+   assert.equal((await mf.dispatchFetch(bad+'/')).status,403,bad);
+   assert.equal((await mf.dispatchFetch(bad+'/api/status',{headers:{Authorization:'Bearer '+TOKEN}})).status,403,bad);
+  }
+  assert.equal(calls(),0);
+ }finally{await mf.dispose();}
+});
+
+test('Deploy button without a strong management secret does not accept logins or serve OAuth',async()=>{
+ for(const secret of ['', 'too-short']){
+  const {mf,calls}=await harness({APP_ORIGIN:'workers.dev',BRIDGE_TOKEN:secret});
+  try{
+   for(const route of ['/','/api/status','/mcp','/oauth/register']){
+    const res=await mf.dispatchFetch('https://demo.user.workers.dev'+route);
+    assert.equal(res.status,503);
+    assert.match(await res.text(),/BRIDGE_TOKEN/);
+   }
+   assert.equal(calls(),0);
+  }finally{await mf.dispose();}
+ }
+});

@@ -76,3 +76,11 @@
 初版只参考引导方式，未运行上述安装器或移植其实现。前三个项目及 wechat2dot 的 README 或许可证标注 MIT，cc-connect 在该提交的根目录 LICENSE 链接未能读取。项目实际用到的上游代码另见[来源与许可](../THIRD_PARTY_NOTICES.md)。
 
 </details>
+
+## 2026-12-30 · 从项目页直接部署
+
+- [Cloudflare Moltworker](https://github.com/cloudflare/moltworker/tree/7b00c1d7292190f2327e93bdcc7a0eabb0a26123)（9,933 Stars，Apache-2.0）在开头放官方按钮，在架构部分画出运行环境和外部服务，并在包配置中解释各项密钥。im-dot 只需要一项管理密码，图中分开部署权限、微信绑定和 Dot 的 OAuth。
+- [Cloudflare Agents Starter](https://github.com/cloudflare/agents-starter/tree/389de4b3d7988f1b9da00c9a5ee0fa41ba8fc749)（1,372 Stars，MIT）同时给出在线入口和本机运行路径。[Cloudflare 按钮文档](https://developers.cloudflare.com/workers/platform/deploy-buttons/)说明会识别包里的构建、部署脚本和密钥示例。im-dot 使用根目录配置和默认 Wrangler 发布命令，终端向导才会读取本机配置。
+- [Dot WeChat iLink Skill](https://github.com/Eric-Zhang1111/dot-wechat-ilink-skill/tree/v1.8.0) 在开头提供一句可复制的请求。我们增加独立的 [INSTALL.md](../INSTALL.md)，让安装助手先识别已有连接，最后请机主核对一次实收。
+
+这些例子用于比较入口设计和部署要求，未复制对方代码。Stars 是观察时的累计值，无法推断某个入口带来了多少用户。

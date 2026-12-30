@@ -11,9 +11,21 @@ To try the inbox on your computer, use [loopback mode](local.md#loopback). To ge
 - **WeChat** — Your personal account must support ClawBot. **Pairing can replace a connected assistant.** Use only one receiver per ClawBot.
 - **ChatGPT** — Open the Dot you want to connect. Before you deploy, check that your account and workspace allow [custom MCP servers](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [event-triggered tasks](https://developers.openai.com/plugins/build/mcp-events).
 - **Cloudflare** — You'll need a [`workers.dev` subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/), Workers and SQLite Durable Objects. Polling consumes resources even when idle. Review [Cloudflare pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) and your ChatGPT usage limits.
-- **Computer** — Have Git, Node.js 22 and npm ready. Tested on macOS with Node.js 22.21.1.
+- **Choose a route** — The browser button requires GitHub or GitLab. Only the terminal route needs Git, Node.js 22 and npm. Alternatively, [copy one prompt](../README.md#ask-your-agent-to-install) to your agent.
 
 ## 2. Deploy to your account
+
+### In the browser
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/farmcan/im-dot)
+
+1. Sign in to Cloudflare and connect GitHub or GitLab. Confirm the source is `farmcan/im-dot`. Pick a new repository and unused Worker name. For an existing installation, check your own dashboard first.
+2. Generate and save at least 32 random letters and digits with your password manager. Enter this new dashboard password in the `BRIDGE_TOKEN` secret field. Never enter a Cloudflare API token here. Leave the remaining defaults, including `APP_ORIGIN=workers.dev`, unchanged.
+3. Review the settings and deploy. Cloudflare copies the code to your repository and provisions the Worker and two SQLite Durable Objects. Open the production HTTPS address in the deployment details and skip to step 3. For upgrades, review automatic deployments before pushing changes to your copy.
+
+[Cloudflare button documentation](https://developers.cloudflare.com/workers/platform/deploy-buttons/) · [How it works](https://im-dot.pages.dev/#architecture)
+
+### In a terminal
 
 If you already have the source, start at `npm ci` in the project directory.
 
@@ -55,11 +67,11 @@ npm run ship
 
 ## 3. Pair WeChat
 
-Open your deployment URL and choose **English**. The public project website has no sign-in form. **The management token is your dashboard password.** In your project directory, open the file for your setup below and sign in with the value of `BRIDGE_TOKEN`.
+Open your deployment URL and choose **English**. The public project website has no sign-in form. **The management token is your dashboard password.** For a browser deployment use the password you just saved. For a terminal deployment find `BRIDGE_TOKEN` in the private file below.
 
 | Deployment | Private file | Copy on macOS |
 | --- | --- | --- |
-| Cloudflare Worker | `.local/secrets.json` | `npm run token:copy` |
+| Cloudflare CLI | `.local/secrets.json` | `npm run token:copy` |
 | Local HTTPS | `.local/local/secrets.json` | `npm run token:copy -- --local` in a second terminal |
 
 Anyone with the token can control the entire service. Enter it only on your own dashboard and OAuth page. Keep it out of chats, URLs, screenshots and issue reports. Clear the clipboard after use. If your clipboard keeps a history or syncs across devices, type the token manually.
@@ -93,8 +105,9 @@ Use a fresh code each time so you can spot the new reply. You can also copy a te
 
 | What you see | What to do next |
 | --- | --- |
-| New Worker URL fails | Check the account, Worker name and DNS. Once DNS resolves, run `npm run smoke` to repeat read-only checks before redeploying. |
-| No sign-in form or token rejected | Open your own deployment URL. Check the file for your mode in step 3. Reloading the page requires signing in again. |
+| New Worker URL fails | Check the account, Worker name and production URL. A new route may briefly return 404. Wait a few minutes and reload. With CLI setup, retry `npm run smoke` before redeploying. |
+| Worker asks for BRIDGE_TOKEN | In the correct Worker, add a **Secret** named `BRIDGE_TOKEN` under Settings → Variables and Secrets, save the random password privately and deploy. Never commit it. |
+| No sign-in form or token rejected | Open your own deployment URL. Use the password you saved in step 2 or the file in step 3. Reloading the page requires signing in again. |
 | **Last checked for messages** is out of date | Confirm pairing on your phone. Check for another receiver. If polling is paused, wait until the time shown and refresh. |
 | Authorization stalls | Verify that the server URL ends in `/mcp` and the OAuth page is on your domain. Keep WeChat paired. Reconnect the plugin and ask Dot to subscribe again. |
 | Authorized, no active subscription | Send the dashboard instructions to Dot and review ChatGPT prompts. Check the expiry time. If the callback host differs from `connectors.api.openai.com`, stop and verify the plugin. |

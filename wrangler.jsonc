@@ -41,13 +41,14 @@
     }
   },
   "vars": {
-    "APP_ORIGIN": "http://localhost:8787",
+    "APP_ORIGIN": "workers.dev",
     "OAUTH_REDIRECT_URIS": "https://chatgpt.com/connector_platform_oauth_redirect",
-    "EVENTS_DISCOVERY_ENABLED": "false",
-    "CALLBACK_HOSTS": ""
+    "EVENTS_DISCOVERY_ENABLED": "true",
+    "CALLBACK_HOSTS": "connectors.api.openai.com"
   },
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "preview_urls": false
+  "preview_urls": false,
+  "workers_dev": true
 }

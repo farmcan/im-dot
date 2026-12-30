@@ -1,5 +1,7 @@
 // Read-only checks. No inbox reads, subscriptions, authorizations or messages.
 import { readFileSync } from 'node:fs';
+import {freshRoute} from './route-check.mjs';
+const probe=freshRoute();
 const local = path => JSON.parse(readFileSync(new URL('../.local/' + path, import.meta.url), 'utf8'));
 const { name, vars } = local('wrangler.jsonc');
 const origin = vars.APP_ORIGIN;
@@ -8,7 +10,7 @@ if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(origin) || !origin.
 const { BRIDGE_TOKEN } = local('secrets.json');
 const auth = { Authorization: 'Bearer ' + BRIDGE_TOKEN };
 async function request(path, code, headers={}, body) {
-  const res = await fetch(origin + path, { redirect: 'error', signal: AbortSignal.timeout(15000), headers,
+  const res = await probe(origin + path, { redirect: 'error', headers,
     ...(body ? { method:'POST', body:JSON.stringify(body) } : {}) });
   if (res.status !== code) throw Error(path + ' returned ' + res.status + ', expected ' + code);
   const data = await res.text();
@@ -20,7 +22,7 @@ function check(ok, label) {
   console.log('PASS', label);
 }
 const json = async (...args) => JSON.parse(await request(...args));
-console.log(new Date().toISOString(), origin);
+console.log(new Date().toISOString(), 'Checking Worker routes. A new address can take up to two minutes to start responding.');
 check((await request('/', 200)).includes('登录管理页'), 'login page');
 await request('/api/status',401);
 await request('/api/login/start',401,{}, {});

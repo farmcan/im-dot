@@ -5,25 +5,25 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --var APP_ORIGIN:http://localhost:8787 --var EVENTS_DISCOVERY_ENABLED:false --var CALLBACK_HOSTS:",
     "types": "wrangler types --strict-vars=false",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "check": "npm run typecheck && npm test && npm run build",
     "build": "wrangler deploy --dry-run --outdir .wrangler/build",
-    "deploy": "wrangler whoami && wrangler deploy --config .local/wrangler.jsonc --secrets-file .local/secrets.json",
     "configure": "node scripts/configure.mjs",
     "deploy:check": "wrangler deploy --dry-run --config .local/wrangler.jsonc --secrets-file .local/secrets.json",
     "smoke": "node scripts/smoke.mjs",
     "token:copy": "node scripts/copy-token.mjs",
-    "ship": "npm run check && npm run deploy:check && npm run deploy && npm run smoke",
+    "ship": "npm run check && npm run deploy:check && npm run deploy:configured && npm run smoke",
     "setup": "node scripts/setup.mjs",
     "local": "node scripts/local.mjs",
     "site:build": "node scripts/site.mjs",
     "site:deploy": "npm run site:check && node scripts/publish-site.mjs && node scripts/verify-site.mjs",
     "site:check": "npm run site:build && node scripts/check-site.mjs",
     "site:figures": "node scripts/figures.mjs",
-    "site:verify": "npm run site:check && node scripts/verify-site.mjs"
+    "site:verify": "npm run site:check && node scripts/verify-site.mjs",
+    "deploy:configured": "wrangler whoami && wrangler deploy --config .local/wrangler.jsonc --secrets-file .local/secrets.json"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
@@ -40,16 +40,16 @@
   "cloudflare": {
     "bindings": {
       "APP_ORIGIN": {
-        "description": "Your deployed Worker HTTPS origin, without /mcp or trailing slash. Replace localhost before connecting ChatGPT. / 部署后的 HTTPS 根地址，不能保留 localhost。"
+        "description": "Keep `workers.dev` to use the HTTPS address of your new Worker automatically. / 保留默认值，自动使用新 Worker 的正式地址。"
       },
       "BRIDGE_TOKEN": {
-        "description": "Generate a unique secret with openssl rand -hex 32. Keep it private; do not use the example value. / 生成独立随机管理密钥，勿使用示例值。"
+        "description": "Create and save a new random dashboard password (32+ letters and digits). Never use your Cloudflare token. / 用密码管理器生成并保存至少 32 位随机字母数字作为管理密码。勿填 Cloudflare 令牌。"
       },
       "EVENTS_DISCOVERY_ENABLED": {
-        "description": "Set true to expose message.created to ChatGPT; delivery still requires trusted CALLBACK_HOSTS. / 设为 true 开启事件发现。"
+        "description": "Keep `true` so Dot can subscribe to new messages. / 保留 true 让 Dot 订阅消息。"
       },
       "CALLBACK_HOSTS": {
-        "description": "Exact trusted event callback hosts, comma-separated. The first ChatGPT test used connectors.api.openai.com; verify for your own client. No wildcards. / 核实后填写精确回调主机。"
+        "description": "Keep the exact ChatGPT callback host. No wildcards. / 保留默认的 ChatGPT 回调主机，不用通配符。"
       },
       "OAUTH_REDIRECT_URIS": {
         "description": "Exact ChatGPT OAuth redirect URIs. Keep the stable default; add only a verified redirect from your own installation. / 保留稳定回调，只添加自身核验的 URI。"
@@ -62,7 +62,7 @@
       }
     }
   },
-  "description": "Message your ChatGPT Dot from WeChat. Self-host on Cloudflare Workers or run locally.",
+  "description": "A self-hosted WeChat bridge for ChatGPT Dot. Runs on Cloudflare Workers or locally. No model API key required.",
   "homepage": "https://im-dot.pages.dev/",
   "repository": {
     "type": "git",

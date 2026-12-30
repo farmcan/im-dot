@@ -2,6 +2,32 @@
 
 一套 TypeScript Worker，同一域名提供管理页、OAuth 和 MCP。Cloudflare 上两个 SQLite Durable Object 分别管理微信账号与 OAuth 授权。只需一个外部运行时依赖 qrcode，管理页在服务端生成 SVG。不开公共多租户服务。不需要本机转发进程、模型 API Key 或单独的 Redis、R2。
 
+## 部署与授权
+
+```mermaid
+flowchart TB
+    P["im-dot 官网 / GitHub"] -->|官方部署按钮| B["Cloudflare 登录 + Git 授权"]
+    subgraph F["你自己的 Cloudflare 账号"]
+        W["im-dot Worker"]
+        W --- Q["SQLite · 微信绑定和消息队列"]
+        W --- O["SQLite · OAuth 授权"]
+    end
+    C["终端 Wrangler"] -->|浏览器 OAuth 或已有 API 令牌| W
+    B -->|复制代码并构建| W
+    U["本人"] -->|管理密码登录| W
+    U -->|微信扫码| M["微信 ClawBot"]
+    U -->|OAuth 授权| D["ChatGPT Dot"]
+    M <-->|iLink 私聊| W
+    W -->|签名事件只带消息 ID| D
+    D -->|MCP 取消息和提交回复| W
+```
+
+部署选浏览器或终端其中一条。Cloudflare 的登录凭据用于创建资源。管理密码 `BRIDGE_TOKEN` 用于你自己的管理页和 OAuth 授权页。Dot 使用限于 MCP 的授权。官网只提供部署链接和指令，消息不经过官网。
+
+[浏览器部署](deploy.md#浏览器一键部署)保留 `APP_ORIGIN=workers.dev`，从当前请求 URL 获取正式 HTTPS 域名，忽略转发头。禁用预览地址。自定义域名需要先核实并固定来源。本机和向导部署使用明确配置的地址。
+
+## 私聊消息流向
+
 ```mermaid
 sequenceDiagram
     participant W as 本人微信 ClawBot

@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Website](https://im-dot.pages.dev/) · [Setup guide](docs/deploy.en.md) · [Troubleshooting](docs/deploy.en.md#troubleshooting)
 
-**Your Dot, in WeChat.** Message your ChatGPT Dot without switching apps. No API key required.
+**Your Dot, in WeChat.** Message your ChatGPT Dot without switching apps. No model API key required.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/farmcan/im-dot) · [How it works](https://im-dot.pages.dev/#architecture)
 
 ![Example WeChat chat. You ask how to check on a draft. Dot suggests a message for Sam.](./site/assets/flow.svg)
 
@@ -12,11 +14,27 @@ im-dot connects your private ClawBot chat to your Dot. You host it yourself, for
 
 - Check that you have **ClawBot** in WeChat. **Pairing can replace a connected assistant.** Use one service per ClawBot.
 - For replies, you need a Dot and a ChatGPT workspace that allows [custom MCP servers](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [event-triggered tasks](https://developers.openai.com/plugins/build/mcp-events).
-- Install Git, Node.js 22 and npm. Choose one of the options below in a fresh directory. ChatGPT and Cloudflare usage may incur charges.
+- For cloud hosting, you need a Cloudflare account, a `workers.dev` subdomain and SQLite Durable Objects. Cloudflare and ChatGPT usage may incur charges.
+
+## Ask your agent to install
+
+Paste this into your existing Dot or coding assistant. [Read the installation guide](INSTALL.md)
+
+```text
+Use https://github.com/farmcan/im-dot/blob/main/INSTALL.md to connect my existing ChatGPT Dot to WeChat on Cloudflare. Keep any existing connection and let me handle secrets, QR pairing and OAuth.
+```
 
 ## Deploy to Cloudflare
 
-[Cloudflare runs im-dot](https://im-dot.pages.dev/#cloudflare) while your computer sleeps. You’ll need Workers, a `workers.dev` subdomain and SQLite Durable Objects.
+1. Click [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/farmcan/im-dot), sign in and connect GitHub or GitLab. Choose a new repository and Worker.
+2. Generate and save at least 32 random letters and digits in your password manager. Enter that password as `BRIDGE_TOKEN`. Keep the other defaults and deploy.
+3. Open your new Worker’s production URL, choose **English** and sign in with that password. Scan the QR code with WeChat. Add the dashboard’s MCP URL to [ChatGPT Plugins](https://chatgpt.com/plugins) and authorize with OAuth.
+4. Send the subscription instructions from your dashboard to your existing Dot. Look for an active subscription and expiry time.
+
+<details>
+<summary>Deploy from a terminal instead</summary>
+
+Use Git, Node.js 22 and npm in a fresh directory.
 
 ```sh
 git clone https://github.com/farmcan/im-dot.git
@@ -25,13 +43,15 @@ npm ci
 npm run setup
 ```
 
-1. If prompted, run `npx wrangler login`, then `npm run setup` again. Check the account and address, then type the new Worker name to confirm.
-2. Open the address printed in your terminal and choose **English**. Your sign-in token is the `BRIDGE_TOKEN` value in `.local/secrets.json`. Treat it like a password. Enter it only on your own dashboard and OAuth page. Scan the QR code with WeChat and confirm on your phone.
-3. In [ChatGPT Plugins](https://chatgpt.com/plugins), add the MCP URL from your dashboard and authorize with OAuth. Send Dot the subscription instructions from your dashboard. Wait for an active subscription and an expiry time.
+Follow the sign-in prompts and check the new Worker name. Sign in with `BRIDGE_TOKEN` from `.local/secrets.json`, then complete steps 3 and 4 above. [Full guide](docs/deploy.en.md)
+
+</details>
 
 **Try it.** Send `Reply only with pineapple` to ClawBot. Look for a single `pineapple` in that chat. [No reply?](docs/deploy.en.md#troubleshooting)
 
 ## Run locally
+
+Requires Git, Node.js 22 and npm.
 
 [Try receiving a message](https://im-dot.pages.dev/#local) without Cloudflare or Dot. This setup listens only on your computer and won’t reply. **Want Dot to reply?** Use the [HTTPS instructions](docs/local.md#https) instead of the commands below. You’ll need a stable public HTTPS proxy and an always-on computer.
 

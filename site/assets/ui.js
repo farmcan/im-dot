@@ -20,6 +20,10 @@ function syncHash() {
     selectMode(selectedMode());
     if(location.hash)install.scrollIntoView({block:'start'});
     else language.href = otherLocale;
+  } else {
+    selectMode('setup');
+    if (location.hash==='#agent') byId('agent').open = true;
+    language.href = otherLocale + (['#architecture','#agent','#first-reply'].includes(location.hash) ? location.hash : '');
   }
 }
 document.querySelector('.tabs').hidden = false;
@@ -30,7 +34,7 @@ for (const button of methods) {
     selectMode(key);
   };
 }
-for (const cta of all('.ctas a')) {
+for (const cta of all('.shortcuts a')) {
   cta.onclick = () => selectMode(cta.hash==='#local'?'local':'setup');
 }
 window.addEventListener('hashchange',syncHash);
@@ -55,13 +59,16 @@ for(const copy of all('[data-copy]')){
     clearTimeout(timeout);
     try {
       await navigator.clipboard.writeText(code.textContent);
-      label.textContent = zh ? '已复制' : 'Copied';
+      label.textContent = copy.dataset.copy==='agent' ? (zh ? '粘贴给 Agent' : 'Paste in chat') : (zh ? '已复制' : 'Copied');
     } catch {
+      const panel=code.closest('details');
+      if (panel) panel.open=true;
       const range = document.createRange();
       range.selectNodeContents(code);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
       label.textContent = zh ? '请手动复制' : 'Copy selection';
+      code.scrollIntoView({block:'nearest'});
     }
     timeout = setTimeout(() => { label.textContent = original; },2300);
   };

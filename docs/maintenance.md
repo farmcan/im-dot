@@ -9,3 +9,9 @@ The [English README](../README.md) and [Chinese README](../README.zh-CN.md) answ
 5. The deployment command waits for both live pages and all static assets to match the build. If propagation is slow, rerun `npm run site:verify` to check the public hostname without uploading again. Read back [English](https://im-dot.pages.dev/) and [中文](https://im-dot.pages.dev/zh/). Follow the links back to GitHub. Verify that the public site has no admin API or MCP endpoint. Confirm the private service independently. For a site rollback rebuild a reviewed commit and republish its static output only.
 
 For the first 14 days, count voluntary independent setup reports, first confirmed phone replies and day-seven replies. Keep blockers in the denominator. Stars help track discovery. They cannot measure activation. No client analytics are bundled.
+
+## Browser and agent installs
+
+Keep the prompt in both READMEs in sync with the site and [INSTALL.md](../INSTALL.md). The button imports the public repository. Keep `.dev.vars.example` empty except for the secret name and equals sign. Never add local secrets to the template. Workers Builds detects the package scripts. It must use the root Wrangler file with the default `npx wrangler deploy`. Only `npm run ship` calls `deploy:configured` with private CLI files. The smoke test can wait up to 120 seconds across short-lived HTML 404 responses on a new route.
+
+Check the button target, the no-JavaScript path, clipboard failure, both language versions, and an unused test Worker. A successful Wrangler deployment tests the template runtime. Verify the dashboard import and actual phone receipt separately.

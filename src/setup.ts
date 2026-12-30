@@ -1,5 +1,5 @@
 /** Single-owner UI. The only session credential lives in this tab's memory. */
-export function setupPage(url?: URL, localRuntime = false): Response {
+export function setupPage(url?: URL, localRuntime = false, fromButton = false): Response {
   // Never echo URL parameters into markup. Select only these fixed variants.
   const local = url?.hostname === 'localhost' || url?.hostname === '127.0.0.1';
   const english = url?.searchParams.get('lang') === 'en';
@@ -95,9 +95,9 @@ a{color:var(--green);font-weight:600;text-underline-offset:3px}
 <button id="enter" class="primary">${t('登录','Sign in')}</button></form>
 <p class="fine">${t('管理令牌相当于管理页的登录密码。只有当前标签页会暂存它，刷新或退出后需重新输入。','Your management token acts as the password for this dashboard. This tab keeps it in memory until you reload or sign out.')}</p>
 <div id="help">
-<p>${t('在 im-dot 项目目录里打开','In your im-dot folder, open')} <code class="path">${secrets}</code>${t('，复制 BRIDGE_TOKEN 的值。只在自己的管理页和授权页粘贴，别发给 Dot 或其他人。',' and copy the value of BRIDGE_TOKEN. Paste it only on your own dashboard or authorization page. Never share it with Dot or anyone else.')}</p>
+${fromButton ? `<p>${t('使用你在 Cloudflare 部署时保存的 BRIDGE_TOKEN。仅在自己的管理页和授权页输入，别发给 Dot。请勿使用 Cloudflare 账户令牌。','Use the BRIDGE_TOKEN you saved during Cloudflare setup. Only enter it on your own dashboard and OAuth page. Never give it to Dot or use your Cloudflare API token here.')}</p>` : `<p>${t('在 im-dot 项目目录里打开','In your im-dot folder, open')} <code class="path">${secrets}</code>${t('，复制 BRIDGE_TOKEN 的值。只在自己的管理页和授权页粘贴，别发给 Dot 或其他人。',' and copy the value of BRIDGE_TOKEN. Paste it only on your own dashboard or authorization page. Never share it with Dot or anyone else.')}</p>
 <p>${t('在 Mac 上，也可以在项目目录运行这条命令复制令牌。','On a Mac, you can also run this command in the project folder to copy the token.')}</p>
-<code>${copyToken}</code></div>
+<code>${copyToken}</code>`}</div>
 ${local?t('<p class="fine">本机模式可以接收微信消息。要让 Dot 回复，还需要稳定的公网 HTTPS 地址。</p>','<p class="fine">You can receive WeChat messages here. Dot needs a stable public HTTPS URL to reply.</p>'):''}
 </section>
 <div id="panel" hidden>
@@ -206,7 +206,7 @@ function subscription(data){
   $('command').textContent=canConfigure?[
     'npm run configure -- --origin '+location.origin+' --callback-host '+trustedHost,
     'npm run deploy:check',
-    'npm run deploy'
+    'npm run deploy:configured'
   ].join('\\n'):'';
   let hint='';
   if(last&&!matched)hint=t('回调主机与预期不符，请勿放行。请核对插件来源和发起订阅的 Dot 会话。','Unexpected callback host. Do not allow it. Verify the plugin and your Dot conversation.');

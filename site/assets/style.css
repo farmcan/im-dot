@@ -19,7 +19,7 @@ button{background:transparent;border:none;cursor:pointer;font:inherit}
 .gh:hover,.btn:hover{text-decoration:none;background:#ecf5ec}
 .primary{background:var(--ink);border-color:var(--ink);color:white}
 .primary:hover{color:white;background:#19533d}
-.hero{padding:47px 0 43px;text-align:center}
+.hero{padding:37px 0 31px;text-align:center}
 .eyebrow{justify-content:center;font:600 12px/1.45 var(--mono);gap:11px;color:#406353;letter-spacing:.05em}
 .eyebrow i{height:8px;width:8px;border-radius:50%;background:#35a462;box-shadow:0 0 0 4px #e4f4e5}
 .eyebrow span{color:#93a89b}
@@ -30,6 +30,15 @@ p{color:var(--muted);line-height:1.59;font-size:16px}
 .hero p{max-width:665px;margin:auto;font-size:20px;line-height:1.55;letter-spacing:-.014em;text-wrap:balance}
 :lang(zh-CN) .hero p{max-width:640px;font-size:18px}
 .ctas{gap:13px;justify-content:center;margin-top:27px}
+.shortcuts{display:flex;justify-content:center;gap:22px;margin:18px 0 10px;font-size:14px;font-weight:560;color:var(--green)}
+summary{cursor:pointer;width:fit-content;color:var(--green);font-weight:570;font-size:15px}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+#agent{max-width:640px;margin:auto}
+#agent summary{margin:auto;font-size:13px;font-weight:450;color:var(--muted)}
+#agent>div{margin-top:14px;background:#edf4eb;border-radius:14px;text-align:left;padding:18px 21px}
+#code-agent{overflow-wrap:anywhere;font:14px/1.65 var(--mono);user-select:all}
+#agent a{display:flex;align-items:center;gap:4px;width:fit-content;font-size:14px;color:var(--green);margin-top:10px}
+#agent svg{width:15px}
 .demo{position:relative;isolation:isolate;background:radial-gradient(ellipse at bottom right,#326b4c 0,transparent 62%),#10392e;color:white;padding:43px 6%;border-radius:28px;display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center;overflow:hidden}
 .demo:before,.demo:after{content:'';position:absolute;z-index:-1;pointer-events:none}
 .demo:before{inset:0;background-image:radial-gradient(#cfecce39 .95px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(102deg,#0001 8%,black 70%)}
@@ -58,7 +67,7 @@ h2{font-size:clamp(32px,3.2vw,42px);line-height:1.14;letter-spacing:-.046em;font
 .route i{height:1px;width:40px;background:#719981;position:relative}
 .route i:after,.route i:before{content:"";width:5px;height:5px;border-right:1px solid #719981;border-top:1px solid #719981;position:absolute;right:0;top:-2.5px;transform:rotate(45deg)}
 .route i:before{right:auto;left:0;transform:rotate(-135deg)}
-#get-started,.steps,.proof{padding:60px 0;border-bottom:1px solid var(--line)}
+#get-started,.steps,#architecture,.proof{padding:60px 0;border-bottom:1px solid var(--line)}
 #get-started{scroll-margin-top:-10px}
 .install-head{justify-content:space-between;gap:20px}
 .tabs{padding:4px;background:#eaf0e9;border-radius:13px;gap:4px}
@@ -75,6 +84,11 @@ h3{font-size:23px;letter-spacing:-.028em;line-height:1.33;font-weight:640}
 .text-link{gap:6px;font-weight:600;color:#146e47;width:fit-content;margin-top:20px}
 .terminal{background:#112f27;border-radius:17px;color:#f4fff4;padding:17px 22px 20px}
 .command{min-width:0}
+.cloud-steps{padding-left:21px;color:var(--muted);line-height:1.55}
+.cloud-steps li{padding-left:5px;margin-bottom:10px}
+.cloud-steps li::marker{font-size:15px;font-weight:630;color:var(--green)}
+.command .primary{margin:20px 0;width:fit-content}
+.cli .terminal{margin-top:15px}
 .terminal>div{gap:8px;justify-content:space-between;color:#afcaba;font-size:13px}
 .terminal button{color:white;border:1px solid #547568;padding:8px 11px;border-radius:9px;gap:6px;font-size:13px}
 .terminal button:hover{background:#234c3b}
@@ -83,6 +97,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 var(--mono);margin
 .steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:0;list-style:none;margin:34px 0 26px}
 .steps li>div{gap:10px;margin:0 0 15px;font:550 14px var(--mono);color:var(--green)}
 .steps li span{background:#e4f4df;font-size:13px;border-radius:10px;padding:8px;color:#0c5833}
+.flow{display:grid;grid-template-columns:1fr auto 1.35fr auto 1fr;align-items:center;gap:16px;text-align:center;margin:28px 0 20px}
+.flow div{border:1px solid var(--line);background:white;padding:20px 12px;border-radius:16px;font-size:18px;font-weight:630;letter-spacing:-.02em}
+.flow small{display:block;font:14px var(--mono);color:var(--muted);margin-top:6px;letter-spacing:0}
+.flow span{font-size:28px;line-height:1;color:var(--green)}
+.flow .worker{background:#e7f4e2;border-color:#bddfba}
 .proof{display:grid;grid-template-columns:36% 1fr;column-gap:5%;row-gap:14px}
 .proof p{grid-column:2}
 .proof .text-link{grid-column:1;grid-row:2;align-self:start;margin:0}
@@ -105,12 +124,15 @@ h1{font-size:clamp(45px,8vw,60px);letter-spacing:-.049em;text-wrap:balance;margi
 .examples{margin-top:13px}.examples button{padding:10px 16px}.demo-info p{margin-top:9px;font-size:12px}
 .exchange{min-height:165px;padding:16px;gap:14px}.message{font-size:17px}.bar{height:47px;padding:0 17px}.message span{padding:12px 14px}.ask span{max-width:92%}
 .route{font-size:12px;padding:12px;gap:9px}.route i{width:24px}
-#get-started,.steps,.proof{padding:39px 0}.install-head{flex-direction:column;align-items:flex-start;gap:17px}
+#get-started,.steps,#architecture,.proof{padding:39px 0}.install-head{flex-direction:column;align-items:flex-start;gap:17px}
+.flow{gap:7px;margin:22px 0 16px}.flow div{font-size:16px;padding:14px 8px}.flow small{font-size:13px}
 .method,.proof{display:flex;flex-direction:column;gap:20px}.anchor{top:-240px}.prereq{margin:19px 0 24px}
 .steps ol{display:flex;flex-direction:column;gap:27px;margin:28px 0}.steps li>div{margin-bottom:9px}.proof .text-link,.text-link{margin-top:12px}
 footer{font-size:13px;padding:25px 0 30px}
 }
 @media(max-width:550px){
+.flow{grid-template-columns:1fr;gap:4px}.flow span{transform:rotate(90deg);justify-self:center;font-size:22px}.flow div{padding:14px}.flow small{margin-top:4px}
+.shortcuts{gap:16px;font-size:13px}.ctas{flex-wrap:wrap}
 .compact{display:block}html[lang="en"] h1 span{display:block}nav .guide{display:none}h1{max-width:380px;font-size:clamp(41px,11vw,55px)}:lang(zh-CN) h1{max-width:400px;font-size:clamp(34px,9.3vw,46px)}
 .ctas .btn{font-size:14px;padding:13px 12px;gap:7px}.btn svg{width:17px;height:17px}.demo{padding:19px}.examples button{padding:9px 13px}
 .terminal>div{font-size:12px}pre{font-size:13px}.exchange{min-height:187px}.message{font-size:16px}
