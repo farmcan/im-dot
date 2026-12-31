@@ -20,6 +20,7 @@ function assertFile(ref,source){
 }
 const assets=['404.html','_headers','index.html','zh/index.html',
   'demo/im-dot.mp4','demo/poster.jpg','demo/preview.png',
+  'demo/im-dot-zh.mp4','demo/poster-zh.jpg','demo/preview-zh.png',
   'assets/mark.svg','assets/flow-zh.svg','assets/flow.svg','assets/ui.js','assets/style.css'];
 const staged=readdirSync(join(root,'dist'),{recursive:true}).filter(name=>{
   const entry=lstatSync(join(root,'dist',name));
@@ -44,11 +45,12 @@ for(const name of assets){
 assert.ok(read('dist/_headers').includes("media-src 'self'"),'Allow local demo playback');
 for(const [file,lang,other] of [['index.html','en','/zh/'],['zh/index.html','zh-CN','/']]){
   const html=read('dist/'+file);
+  const suffix=lang==='zh-CN'?'-zh':'';
   const video=html.match(/<video\b[^>]*>/)?.[0]||'';
-  for(const part of ['controls','playsinline','preload="none"','poster="/demo/poster.jpg"','src="/demo/im-dot.mp4"'])
+  for(const part of ['controls','playsinline','preload="none"','poster="/demo/poster'+suffix+'.jpg"','src="/demo/im-dot'+suffix+'.mp4"'])
     assert.ok(video.includes(part),file+' missing '+part);
   assert.doesNotMatch(video,/\bautoplay\b/);
-  assert.ok(html.includes('property="og:image" content="'+homepage+'demo/preview.png"'));
+  assert.ok(html.includes('property="og:image" content="'+homepage+'demo/preview'+suffix+'.png"'));
   assert.ok(html.includes('href="#demo"') && html.includes('id="demo"'));
   for(const expected of ['lang="'+lang+'"','href="'+other+'"','v'+version,repository.url.slice(4),
     'npm run setup','data-mode="setup"','data-mode="local"','id="copy-setup"','id="copy-local"','id="local"','id="cloudflare"','id="panel-setup"','id="panel-local"',
@@ -60,7 +62,7 @@ for(const [file,lang,other] of [['index.html','en','/zh/'],['zh/index.html','zh-
     else assert.ok([deploy,repo,homepage,homepage+'zh/','/','/zh/'].includes(link)||assets.includes(link.slice(1)),link);
   }
   const readme=read(lang==='en'?'README.md':'README.zh-CN.md');
-  assert.ok(readme.includes('(./site/demo/preview.png)]('+homepage+(lang==='en'?'':'zh/')+'#demo)'),file+' missing README demo link');
+  assert.ok(readme.includes('(./site/demo/preview'+suffix+'.png)]('+homepage+(lang==='en'?'':'zh/')+'#demo)'),file+' missing README demo link');
   const prompt=html.match(/<code id="code-agent">([^<]+)<\/code>/)?.[1];
   assert.ok(prompt?.includes(repo+'/blob/main/INSTALL.md')&&readme.includes(prompt),file+' agent prompt drifted from the README');
   assert.ok(html.includes('href="'+deploy+'"')&&readme.includes(deploy),file+' Cloudflare entry point drifted from the README');

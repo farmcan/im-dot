@@ -24,7 +24,8 @@ export function page({zh,version,homepage,repo}) {
  const description=t('Connect WeChat ClawBot to your ChatGPT Dot. Host im-dot on Cloudflare Workers or your own computer. No model API key required.',
  '把微信 ClawBot 接到你自己的 ChatGPT Dot，发消息、收回复都在微信里。可部署到 Cloudflare Workers 或本机，无需模型 API 密钥。');
  const canonical=homepage+(zh?'zh/':'');
- const preview=homepage+'demo/preview.png';
+ const suffix=zh?'-zh':'';
+ const preview=homepage+'demo/preview'+suffix+'.png';
  const previewAlt=t('A WeChat request and Dot’s reply about the im-dot repository.','在微信里给 Dot 发任务，收到 im-dot 仓库的统计和总结。');
  const cmds=mode=>`git clone ${repo}.git
 cd im-dot
@@ -86,16 +87,16 @@ npm run ${mode}`;
 <a href="${install}">${t('Read the install guide','查看安装指南')} ${icon('arrow')}</a></div></details>
 </section>
 <figure id="demo">
-<video controls playsinline preload="none" poster="/demo/poster.jpg" src="/demo/im-dot.mp4" width="1080" height="1920" aria-labelledby="demo-caption" aria-describedby="story-title demo-result">
-<a href="/demo/im-dot.mp4">${t('Open the MP4','打开 MP4 视频')}</a>
+<video controls playsinline preload="none" poster="/demo/poster${suffix}.jpg" src="/demo/im-dot${suffix}.mp4" width="1080" height="1920" aria-labelledby="demo-caption" aria-describedby="story-title demo-result">
+<a href="/demo/im-dot${suffix}.mp4">${t('Open the MP4','打开 MP4 视频')}</a>
 </video>
-<figcaption id="demo-caption">${t('Illustrated demo · 15 seconds','英文演示动画 · 15 秒')}</figcaption>
+<figcaption id="demo-caption">${t('Illustrated demo · 15 seconds','实测改编 · 15 秒')}</figcaption>
 </figure>
 <section class="story" aria-labelledby="story-title">
 <h2 id="story-title">${t('7 commits. 0 stars.','7 次提交，0 颗星。')}</h2>
 <p id="demo-result">${t('On New Year’s Eve 2026, I asked Dot for a one-line roast of this repo. It checked GitHub and sent the joke, both numbers and a link back to WeChat in about 22 seconds.','2026 年最后一天，我让 Dot 去 GitHub 看看这个项目，写句扎心的年终总结。大约 22 秒后，微信里就收到了这两个数字、一句吐槽和仓库链接。')}</p>
 <details><summary>${t('How Dot got the numbers','Dot 从哪儿查到的？')}</summary>
-<p>${t('In my original Dot chat, I gave Dot permission to read this public repo’s GitHub page. The numbers came from a copy of the page captured that day. The demo illustrates that exchange.','我在原对话里允许 Dot 只读这个公开仓库。数字来自当天抓取的仓库首页。动画按这次实测绘制。')}</p>
+<p>${t('In my original Dot chat, I gave Dot permission to read this public repo’s GitHub page. The numbers came from a copy of the page captured that day. The demo illustrates that exchange.','我在原对话里允许 Dot 只读这个公开仓库。数字来自当天抓取的仓库首页。演示改写了对话，缩短了等待时间。')}</p>
 </details>
 ${external(guide+t('#try-the-github-example','#试试查公开仓库'),t('Try this with your Dot','用自己的 Dot 试一次'))}
 </section>

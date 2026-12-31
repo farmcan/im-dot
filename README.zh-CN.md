@@ -8,7 +8,7 @@ im-dot 可以部署到自己的 Cloudflare 账号，也可以在本机运行，�
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/farmcan/im-dot) · [一句话安装](#一句话安装) · [在本机运行](#在本机运行)
 
-[![播放演示。Dot 查到 7 次提交、0 颗星，写了一句年终总结，约 22 秒后微信收到回复。](./site/demo/preview.png)](https://im-dot.pages.dev/zh/#demo)
+[![播放改编动画。7 次提交，0 颗星。这段关系，全靠你主动。](./site/demo/preview-zh.png)](https://im-dot.pages.dev/zh/#demo)
 
 2026 年最后一天，我让 Dot 查这个公开仓库，写一句扎心的年终总结。大约 22 秒后，它用 7 次提交、0 颗星把我损了一顿。[看演示动画](https://im-dot.pages.dev/zh/#demo) · [自己试一次](docs/deploy.md#试试查公开仓库)
 

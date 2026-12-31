@@ -12,7 +12,7 @@ for(const dir of ['assets','demo','zh'])mkdirSync(join(output,dir),{recursive:tr
 // Keep this list explicit. The Worker, private state and build inputs must never go to Pages.
 for(const file of ['style.css','ui.js','mark.svg','flow.svg','flow-zh.svg'])
   copyFileSync(join(root,'site/assets',file),join(output,'assets',file));
-for(const file of ['im-dot.mp4','poster.jpg','preview.png'])
+for(const file of ['im-dot.mp4','poster.jpg','preview.png','im-dot-zh.mp4','poster-zh.jpg','preview-zh.png'])
   copyFileSync(join(root,'site/demo',file),join(output,'demo',file));
 writeFileSync(join(output,'_headers'),`/*
   Content-Security-Policy: default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

@@ -24,10 +24,10 @@ A new reader should be able to see where the message goes, watch one task finish
 | --- | --- |
 | New behavior or a failed test | Log the date, test conditions and what arrived on the phone in [acceptance.md](acceptance.md). Correct the limits in both READMEs and on the site. |
 | Setup button, command or permission | Update both setup guides, [INSTALL.md](../INSTALL.md), both READMEs and the site. Test the copied command and the first reply. |
-| Featured example | Check the original dated result. Use a new illustration with public inputs and rewritten text. Keep the actual chat, identifiers and logs private. Update the caption, alternate text, demo steps and all three files below together. |
+| Featured example | Check the original dated result. Use a new illustration with public inputs and rewritten text. Keep the actual chat, identifiers and logs private. Update the caption, alternate text, demo steps and the three files for each language together. |
 | Release | Run the verification steps above. Open the image link from each rendered README. Check playback, the language switch and the setup report link. |
 
-The two README images link to the corresponding homepage at `#demo`. The social preview is `site/demo/preview.png` (1400 × 600). Pages serves `poster.jpg` and `im-dot.mp4` (1080 × 1920, H.264, 15 seconds) from the same directory. Keep each file under 2 MiB. Use native controls and wait for a click to load the video. The three interactive sample conversations use separate SVGs. Running `npm run site:figures` leaves the video and preview untouched.
+Each README image links to its own language at `#demo`. The English files in `site/demo/` are `preview.png` (1400 × 600), `poster.jpg` and `im-dot.mp4` (1080 × 1920, H.264, 15 seconds). The Chinese versions use the `-zh` suffix. Check both previews when sharing a link. Keep each file under 2 MiB. Use native controls and wait for a click to load the video. The three interactive sample conversations use separate SVGs. Running `npm run site:figures` leaves the video and preview untouched.
 
 ### After sharing an example
 
