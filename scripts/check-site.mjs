@@ -19,6 +19,7 @@ function assertFile(ref,source){
   }
 }
 const assets=['404.html','_headers','index.html','zh/index.html',
+  'demo/im-dot.mp4','demo/poster.jpg','demo/preview.png',
   'assets/mark.svg','assets/flow-zh.svg','assets/flow.svg','assets/ui.js','assets/style.css'];
 const staged=readdirSync(join(root,'dist'),{recursive:true}).filter(name=>{
   const entry=lstatSync(join(root,'dist',name));
@@ -27,11 +28,28 @@ const staged=readdirSync(join(root,'dist'),{recursive:true}).filter(name=>{
 }).map(n=>n.replaceAll('\\','/'));
 assert.deepEqual(staged.sort(),assets.sort(),'Check the Pages upload list');
 for(const name of assets){
+  if(name.startsWith('demo/')){
+    const bytes=readFileSync(join(root,'dist',name));
+    assert.ok(bytes.length>1024 && bytes.length<2*1024*1024,name+' unexpectedly small or large');
+    assert.ok(bytes.equals(readFileSync(join(root,'site',name))),name+' differs from source');
+    if(name.endsWith('.png')){
+      assert.equal(bytes.toString('ascii',1,4),'PNG');
+      assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1400,600]);
+    }else if(name.endsWith('.jpg'))assert.equal(bytes.readUInt16BE(0),0xffd8);
+    else assert.equal(bytes.toString('ascii',4,8),'ftyp');
+  }
   const content=read('dist/'+name);
   assert.doesNotMatch(content,/\.workers\.dev|BRIDGE_TOKEN|\.local\/|\/Users\/|BEGIN [A-Z ]*PRIVATE KEY/i,name);
 }
+assert.ok(read('dist/_headers').includes("media-src 'self'"),'Allow local demo playback');
 for(const [file,lang,other] of [['index.html','en','/zh/'],['zh/index.html','zh-CN','/']]){
   const html=read('dist/'+file);
+  const video=html.match(/<video\b[^>]*>/)?.[0]||'';
+  for(const part of ['controls','playsinline','preload="none"','poster="/demo/poster.jpg"','src="/demo/im-dot.mp4"'])
+    assert.ok(video.includes(part),file+' missing '+part);
+  assert.doesNotMatch(video,/\bautoplay\b/);
+  assert.ok(html.includes('property="og:image" content="'+homepage+'demo/preview.png"'));
+  assert.ok(html.includes('href="#demo"') && html.includes('id="demo"'));
   for(const expected of ['lang="'+lang+'"','href="'+other+'"','v'+version,repository.url.slice(4),
     'npm run setup','data-mode="setup"','data-mode="local"','id="copy-setup"','id="copy-local"','id="local"','id="cloudflare"','id="panel-setup"','id="panel-local"',
     'id="copy-agent"','data-copy="agent"','id="architecture"','href="#architecture"','im-dot · SQLite',lang==='en'?'MCP events':'MCP 事件'])
@@ -42,6 +60,7 @@ for(const [file,lang,other] of [['index.html','en','/zh/'],['zh/index.html','zh-
     else assert.ok([deploy,repo,homepage,homepage+'zh/','/','/zh/'].includes(link)||assets.includes(link.slice(1)),link);
   }
   const readme=read(lang==='en'?'README.md':'README.zh-CN.md');
+  assert.ok(readme.includes('(./site/demo/preview.png)]('+homepage+(lang==='en'?'':'zh/')+'#demo)'),file+' missing README demo link');
   const prompt=html.match(/<code id="code-agent">([^<]+)<\/code>/)?.[1];
   assert.ok(prompt?.includes(repo+'/blob/main/INSTALL.md')&&readme.includes(prompt),file+' agent prompt drifted from the README');
   assert.ok(html.includes('href="'+deploy+'"')&&readme.includes(deploy),file+' Cloudflare entry point drifted from the README');

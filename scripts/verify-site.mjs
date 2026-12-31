@@ -5,11 +5,13 @@ import {setTimeout as delay} from 'node:timers/promises';
 const dist=new URL('../dist/',import.meta.url);
 const {homepage}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
 if(homepage!=='https://im-dot.pages.dev/')throw Error('Check the public Pages hostname first.');
-const paths=['/','/zh/',...readdirSync(new URL('assets/',dist)).map(file=>'/assets/'+file)];
+const paths=['/','/zh/',...['assets','demo'].flatMap(dir=>
+  readdirSync(new URL(dir+'/',dist)).map(file=>'/'+dir+'/'+file))];
 const expected=paths.map(path=>[path,readFileSync(new URL(path.slice(1)+(path.endsWith('/')?'index.html':''),dist))]);
 async function matches([path,content]){
   try{
     const r=await fetch(new URL(path,homepage),{redirect:'error',signal:AbortSignal.timeout(10000)});
+    if(path.endsWith('.mp4')&&!r.headers.get('content-type')?.startsWith('video/mp4'))return false;
     return r.status===200&&content.equals(Buffer.from(await r.arrayBuffer()));
   }catch{return false;}
 }

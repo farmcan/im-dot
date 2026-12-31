@@ -23,7 +23,7 @@ function syncHash() {
   } else {
     selectMode('setup');
     if (location.hash==='#agent') byId('agent').open = true;
-    language.href = otherLocale + (['#architecture','#agent','#first-reply'].includes(location.hash) ? location.hash : '');
+    language.href = otherLocale + (['#demo','#architecture','#agent','#first-reply'].includes(location.hash) ? location.hash : '');
   }
 }
 document.querySelector('.tabs').hidden = false;

@@ -5,7 +5,7 @@ body,h1,h2,h3,p,ol,pre{margin:0}
 body{padding:0 42px}
 main,header,footer{max-width:1060px;margin:auto}
 header,nav,.logo,.ctas,.btn,footer,.eyebrow,.tabs,.gh,.install-head,.examples,.bar,.message,.route,.terminal>div,.terminal button,.steps li>div,.text-link{display:flex;align-items:center}
-header{max-width:1180px;justify-content:space-between;padding:25px 0}
+header{justify-content:space-between;padding:25px 0}
 .logo{font-weight:770;font-size:26px;letter-spacing:-1.4px;gap:10px}
 .logo img{width:34px;height:34px}
 nav{gap:28px;font-size:15px;font-weight:540}
@@ -19,39 +19,45 @@ button{background:transparent;border:none;cursor:pointer;font:inherit}
 .gh:hover,.btn:hover{text-decoration:none;background:#ecf5ec}
 .primary{background:var(--ink);border-color:var(--ink);color:white}
 .primary:hover{color:white;background:#19533d}
-.hero{padding:37px 0 31px;text-align:center}
-.eyebrow{justify-content:center;font:600 12px/1.45 var(--mono);gap:11px;color:#406353;letter-spacing:.05em}
-.eyebrow i{height:8px;width:8px;border-radius:50%;background:#35a462;box-shadow:0 0 0 4px #e4f4e5}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,34%);align-items:center;column-gap:7%;row-gap:32px;padding:34px 0 62px}
+.hero{align-self:end}
+.eyebrow{font:550 13px/1.45 var(--mono);gap:11px;color:#406353}
 .eyebrow span{color:#93a89b}
-h1{font-size:clamp(50px,6.4vw,82px);font-weight:660;line-height:1.08;letter-spacing:-.047em;word-spacing:.042em;margin:20px auto}
-.compact{display:none}h1 span{white-space:nowrap;color:#148456}
-:lang(zh-CN) h1{font-size:clamp(50px,5.3vw,70px);letter-spacing:-.045em;line-height:1.26}
+h1{font-size:clamp(56px,6.4vw,80px);font-weight:680;line-height:1.01;letter-spacing:-.055em;margin:18px 0}
+h1 span{white-space:nowrap;color:#147951}
+html[lang="en"] h1 span{display:block}
+:lang(zh-CN) h1{font-size:clamp(40px,5.25vw,69px);letter-spacing:-.045em;line-height:1.26}
 p{color:var(--muted);line-height:1.59;font-size:16px}
-.hero p{max-width:665px;margin:auto;font-size:20px;line-height:1.55;letter-spacing:-.014em;text-wrap:balance}
-:lang(zh-CN) .hero p{max-width:640px;font-size:18px}
-.ctas{gap:13px;justify-content:center;margin-top:27px}
-.shortcuts{display:flex;justify-content:center;gap:22px;margin:18px 0 10px;font-size:14px;font-weight:560;color:var(--green)}
+.hero p{font-size:20px;line-height:1.5;letter-spacing:-.012em;max-width:510px;text-wrap:pretty}
+:lang(zh-CN) .hero p{max-width:490px;font-size:18px}
+.hero p.hosting{font-size:16px;margin-top:8px}
+.ctas{gap:12px;margin-top:24px;flex-wrap:wrap}
+.shortcuts{display:flex;gap:24px;margin:18px 0 13px;font-size:14px;font-weight:560;color:var(--green);flex-wrap:wrap}
+#demo{scroll-margin-top:108px;grid-column:2;grid-row:1/3;margin:0;justify-self:center;width:min(100%,330px);align-self:center}
+#demo video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#10392e;border-radius:22px;box-shadow:0 0 0 1px #0a2a1d21,0 14px 28px #102e2512}
+#demo-caption{margin:14px 0 0;text-align:center;color:var(--muted);font-size:14px}
+.story{border-top:1px solid var(--line);padding-top:24px;align-self:start}
+.story h2{font-size:26px;letter-spacing:-.025em}
+.story p{max-width:540px;margin:10px 0}
+.story summary{font-size:14px}
+.story details p{font-size:15px;margin-bottom:0}
 summary{cursor:pointer;width:fit-content;color:var(--green);font-weight:570;font-size:15px}
 summary:hover{text-decoration:underline;text-underline-offset:4px}
-#agent{max-width:640px;margin:auto}
-#agent summary{margin:auto;font-size:13px;font-weight:450;color:var(--muted)}
+#agent{max-width:545px}
+#agent summary{font-size:14px;font-weight:450;color:var(--muted)}
 #agent>div{margin-top:14px;background:#edf4eb;border-radius:14px;text-align:left;padding:18px 21px}
 #code-agent{overflow-wrap:anywhere;font:14px/1.65 var(--mono);user-select:all}
 #agent a{display:flex;align-items:center;gap:4px;width:fit-content;font-size:14px;color:var(--green);margin-top:10px}
 #agent svg{width:15px}
-.demo{position:relative;isolation:isolate;background:radial-gradient(ellipse at bottom right,#326b4c 0,transparent 62%),#10392e;color:white;padding:43px 6%;border-radius:28px;display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center;overflow:hidden}
-.demo:before,.demo:after{content:'';position:absolute;z-index:-1;pointer-events:none}
-.demo:before{inset:0;background-image:radial-gradient(#cfecce39 .95px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(102deg,#0001 8%,black 70%)}
-.demo:after{width:100%;height:170%;left:32%;top:12%;border:1px solid #d3ffab34;border-radius:100%;transform:rotate(-20deg);box-shadow:0 0 0 22px #c6ff8d05,0 0 0 45px #c6ff8d06,0 0 0 76px #c6ff8d06}
-.demo .eyebrow{color:#b1eda0;justify-content:start;font-weight:530;letter-spacing:.02em;text-transform:uppercase;gap:7px}
+.demo{background:#10392e;color:white;padding:42px 5%;border-radius:24px;display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center}
 h2{font-size:clamp(32px,3.2vw,42px);line-height:1.14;letter-spacing:-.046em;font-weight:620}
-.demo h2{font-size:clamp(36px,3.7vw,50px);margin:16px 0 24px;letter-spacing:-.037em;word-spacing:.03em;line-height:1.08}
+.demo h2{font-size:clamp(32px,3.25vw,40px);margin:0 0 22px}
 :lang(zh-CN) .demo h2{line-height:1.15}
 .examples{gap:7px;flex-wrap:wrap}
 .examples button{min-height:42px;border:1px solid #65917d;padding:9px 14px;font-size:14px;line-height:1.28;border-radius:24px;white-space:nowrap}
 .examples button:hover{background:#2a5f4c}
 .examples [aria-pressed=true],.examples [aria-pressed=true]:hover{background:#bcf2ac;border-color:#bcf2ac;color:#10392e;font-weight:600}
-.demo-info p{font-size:13px;color:#bdd5ca;margin-top:15px}
+.demo-info p{font-size:15px;color:#d5e7de;margin-top:16px}
 .window{background:#f3f5f1;color:#112e25;border-radius:18px;overflow:hidden;width:100%;box-shadow:0 24px 40px #001b1530,0 1px 0 #ffffffac inset}
 .bar,.route{background:#ffffff98}
 .bar{height:54px;justify-content:space-between;padding:0 23px;border-bottom:1px solid #dfe8df;font-size:17px;font-weight:660}
@@ -109,19 +115,29 @@ footer{justify-content:space-between;padding:30px 0 42px;gap:16px;font-size:14px
 footer a{text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){.exchange:not([hidden]) .reply{animation:reveal .28s .08s ease-out backwards}@keyframes reveal{from{opacity:0;transform:translateY(5px)}}}
 @media(max-width:970px){
-body{padding:0 27px}.demo{padding:31px 4%;grid-template-columns:39% 57%}.examples button{padding:9px 10px}
+body{padding:0 27px}.showcase{column-gap:5%;padding-top:16px}
+.ctas{gap:8px}.ctas .btn{padding:14px 13px;font-size:15px}
+.hero p{font-size:18px}.hero p.hosting{font-size:15px}
+.demo{padding:31px 4%;grid-template-columns:39% 57%}.examples button{padding:9px 10px}
 .demo h2{font-size:34px}.exchange{padding:18px;min-height:185px}.message{font-size:16px}
 .terminal{padding:16px}pre{font-size:14px}.steps ol{gap:3%}
 }
 @media(max-width:775px){
 body{padding:0 20px}header{padding:18px 0}.logo{font-size:23px;gap:8px}.logo img{width:30px;height:30px}nav{gap:17px;font-size:14px}
-.gh{padding:9px 12px}.hero{padding:25px 0 30px}.hero p,:lang(zh-CN) .hero p{font-size:17px;max-width:490px}
-h1{font-size:clamp(45px,8vw,60px);letter-spacing:-.049em;text-wrap:balance;margin:17px 0}
-:lang(zh-CN) h1{font-size:clamp(36px,7vw,52px);text-wrap:balance}
-.ctas{margin-top:22px;gap:9px}.btn{padding:13px;font-size:15px}
+.gh{padding:9px 12px}
+.showcase{display:flex;flex-direction:column;gap:26px;padding:24px 0 38px;max-width:560px;margin:auto}
+.hero,.story{align-self:stretch}
+.hero p,:lang(zh-CN) .hero p{font-size:17px}
+.hero p.hosting{font-size:15px}
+h1{font-size:clamp(43px,9.5vw,58px);margin:14px 0;line-height:1.09}
+html[lang="en"] h1 span{display:inline}
+:lang(zh-CN) h1{font-size:clamp(34px,8.35vw,54px)}
+.ctas{margin-top:20px}.shortcuts{gap:19px}
+#demo{width:min(100%,315px);scroll-margin-top:0}
+.story{padding-top:0;border:0}
 .demo{max-width:565px;margin:auto;display:flex;flex-direction:column;gap:17px;padding:24px;border-radius:21px}
-.demo-info{width:100%}.demo h2{display:none}
-.examples{margin-top:13px}.examples button{padding:10px 16px}.demo-info p{margin-top:9px;font-size:12px}
+.demo-info{width:100%}.demo h2{font-size:24px;margin:0}
+.examples{margin-top:13px}.examples button{padding:10px 16px}.demo-info p{margin-top:10px;font-size:14px}
 .exchange{min-height:165px;padding:16px;gap:14px}.message{font-size:17px}.bar{height:47px;padding:0 17px}.message span{padding:12px 14px}.ask span{max-width:92%}
 .route{font-size:12px;padding:12px;gap:9px}.route i{width:24px}
 #get-started,.steps,#architecture,.proof{padding:39px 0}.install-head{flex-direction:column;align-items:flex-start;gap:17px}
@@ -132,10 +148,11 @@ footer{font-size:13px;padding:25px 0 30px}
 }
 @media(max-width:550px){
 .flow{grid-template-columns:1fr;gap:4px}.flow span{transform:rotate(90deg);justify-self:center;font-size:22px}.flow div{padding:14px}.flow small{margin-top:4px}
-.shortcuts{gap:16px;font-size:13px}.ctas{flex-wrap:wrap}
-.compact{display:block}html[lang="en"] h1 span{display:block}nav .guide{display:none}h1{max-width:380px;font-size:clamp(41px,11vw,55px)}:lang(zh-CN) h1{max-width:400px;font-size:clamp(34px,9.3vw,46px)}
+.shortcuts{gap:16px;font-size:14px}
+nav .guide{display:none}h1{font-size:clamp(37px,9.4vw,50px)}:lang(zh-CN) h1{font-size:clamp(35px,9.4vw,46px)}
 .ctas .btn{font-size:14px;padding:13px 12px;gap:7px}.btn svg{width:17px;height:17px}.demo{padding:19px}.examples button{padding:9px 13px}
 .terminal>div{font-size:12px}pre{font-size:13px}.exchange{min-height:187px}.message{font-size:16px}
 }
-@media(max-width:390px){body{padding:0 15px}.demo{padding:15px;gap:12px}.ctas .btn{padding:12px 10px;font-size:13px}.examples button{padding:10px 11px;font-size:13px}.exchange{padding:13px}.hero p,:lang(zh-CN) .hero p{font-size:16px}.terminal{padding:14px}.message{font-size:15px}.hero{padding-top:18px}}
-@media(max-width:350px){.ctas .btn svg{display:none}.btn{flex:1}.examples button{padding:9px;font-size:12px}.demo .eyebrow{font-size:11px}.terminal>div{flex-wrap:wrap}.gh{font-size:13px}nav{gap:10px}.bar{height:41px}.route{gap:8px}.route i{width:16px}.ask span{max-width:100%}.tabs button{padding:10px 15px}}
+@media(max-width:390px){body{padding:0 15px}.demo{padding:15px;gap:12px}.ctas .btn{padding:12px 10px;font-size:13px}.examples button{padding:10px 11px;font-size:13px}.exchange{padding:13px}.hero p,:lang(zh-CN) .hero p{font-size:16px}.terminal{padding:14px}.message{font-size:15px}.showcase{padding-top:14px}.ctas .btn{gap:6px}.shortcuts{gap:12px;font-size:13px}}
+@media(max-width:445px){.ctas .btn svg{display:none}.ctas .btn{flex-grow:1}}
+@media(max-width:350px){.btn{flex:1}.examples button{padding:9px;font-size:12px}.gh svg{display:none}.terminal>div{flex-wrap:wrap}.gh{font-size:13px}nav{gap:10px}.bar{height:41px}.route{gap:8px}.route i{width:16px}.ask span{max-width:100%}.tabs button{padding:10px 15px}}

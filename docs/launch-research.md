@@ -84,3 +84,11 @@
 - [Dot WeChat iLink Skill](https://github.com/Eric-Zhang1111/dot-wechat-ilink-skill/tree/v1.8.0) 在开头提供一句可复制的请求。我们增加独立的 [INSTALL.md](../INSTALL.md)，让安装助手先识别已有连接，最后请机主核对一次实收。
 
 这些例子用于比较入口设计和部署要求，未复制对方代码。Stars 是观察时的累计值，无法推断某个入口带来了多少用户。
+
+## 2026-12-31 · 从一次演示到第一次安装
+
+[OpeniLink Hub 的 V2EX 讨论](https://www.v2ex.com/t/1201560)里，有读者加星后仍在问指令为什么没回复。[Neko Master 的首帖](https://www.v2ex.com/t/1191225)里，作者直接跟进读者遇到的磁盘写入问题。两例都能看到试用后的具体反馈，无法由帖子的热度推算安装人数。
+
+这次用同一个问答串起 README、[首页演示](https://im-dot.pages.dev/zh/#demo)和[复测步骤](deploy.md#试试查公开仓库)。读者先用一条短消息验证连接，再决定是否给 Dot 公开网页读取权限。首轮只收集安装方式、结果或卡住的步骤，按[目标](goals.md)区分独立安装、手机实收和第七天复用。
+
+分享前查看 [V2EX 的内容规则](https://www.v2ex.com/help/anti-flood)和 [LINUX DO 的开源推广要求](https://linux.do/guidelines)。按社区要求由作者亲自撰写，逐项核对项目资格、链接和披露要求。不会自动发布帖子或向用户索取私聊截图。

@@ -15,3 +15,20 @@ For the first 14 days, count voluntary independent setup reports, first confirme
 Keep the prompt in both READMEs in sync with the site and [INSTALL.md](../INSTALL.md). The button imports the public repository. Keep `.dev.vars.example` empty except for the secret name and equals sign. Never add local secrets to the template. Workers Builds detects the package scripts. It must use the root Wrangler file with the default `npx wrangler deploy`. Only `npm run ship` calls `deploy:configured` with private CLI files. The smoke test can wait up to 120 seconds across short-lived HTML 404 responses on a new route.
 
 Check the button target, the no-JavaScript path, clipboard failure, both language versions, and an unused test Worker. A successful Wrangler deployment tests the template runtime. Verify the dashboard import and actual phone receipt separately.
+
+## Keep the README useful
+
+A new reader should be able to see where the message goes, watch one task finish and find the install path that fits their account. Keep the English and Chinese examples about the same task. Use the words people see on their own screens. If two independent setup reports describe the same confusing step, fix the step and verify it on a fresh install before adding another FAQ.
+
+| Change | What to update together |
+| --- | --- |
+| New behavior or a failed test | Log the date, test conditions and what arrived on the phone in [acceptance.md](acceptance.md). Correct the limits in both READMEs and on the site. |
+| Setup button, command or permission | Update both setup guides, [INSTALL.md](../INSTALL.md), both READMEs and the site. Test the copied command and the first reply. |
+| Featured example | Check the original dated result. Use a new illustration with public inputs and rewritten text. Keep the actual chat, identifiers and logs private. Update the caption, alternate text, demo steps and all three files below together. |
+| Release | Run the verification steps above. Open the image link from each rendered README. Check playback, the language switch and the setup report link. |
+
+The two README images link to the corresponding homepage at `#demo`. The social preview is `site/demo/preview.png` (1400 × 600). Pages serves `poster.jpg` and `im-dot.mp4` (1080 × 1920, H.264, 15 seconds) from the same directory. Keep each file under 2 MiB. Use native controls and wait for a click to load the video. The three interactive sample conversations use separate SVGs. Running `npm run site:figures` leaves the video and preview untouched.
+
+### After sharing an example
+
+Record the date and channel privately. Check [GitHub Traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository) before sharing, after 24 hours and after a week. Compare unique visitors, reported sources and net new stars. Keep clones separate from people who report installing. Ask volunteers for their last completed step or time to a first reply in the [setup form](https://github.com/farmcan/im-dot/issues/new?template=setup.yml). Follow the [14-day goals](goals.md). If visitors reach the repo but pairing stalls, reproduce that problem before promoting another feature.
